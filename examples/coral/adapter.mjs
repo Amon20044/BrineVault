@@ -5,7 +5,7 @@ function requireAccess(ok) {
   if(!ok) throw Object.assign(new Error('access_denied'),{code:'access_denied'})
 }
 const validId = s => typeof s==='string' && /^[a-zA-Z0-9_-]{1,128}$/.test(s)
-const validPointer = p => /^[a-f0-9]{32}$/.test(p?.id) && Number.isSafeInteger(p.version) && Number.isSafeInteger(p.revision)
+const validPointer = p => typeof p?.id==='string' && /^[a-f0-9]{32}$/.test(p.id) && [p.version,p.revision].every(n=>Number.isSafeInteger(n)&&n>0)
 const pointer = a => ({id:a.id,version:a.version,revision:a.revision})
 
 export function coralAdapter({client,orgId,principal,authorize}) {
@@ -24,11 +24,11 @@ export function coralAdapter({client,orgId,principal,authorize}) {
     return a
   }
   return {
-    async collect(source,{name,requestId,policy={},codec='auto'}) {
+    async collect(source,{name,requestId,policy={},codec='auto',signal}) {
       await permit('collect')
-      const session=await client.list({limit:1})
+      const session=await client.list({limit:1,signal})
       requireAccess(session.workspace===orgId)
-      const a=await client.put(source,{name,requestId,policy,codec})
+      const a=await client.put(source,{name,requestId,policy,codec,signal})
       requireAccess(a.workspace===orgId)
       return pointer(a)
     },
@@ -50,7 +50,7 @@ export function coralAdapter({client,orgId,principal,authorize}) {
       const a=await current(ref,'model_context')
       // Store only the revision-bound pointer in a run-specific Cloud-MCPFS working directory.
       return memory.writeFile('/work/'+runId+'/'+ref.id+'.json',JSON.stringify(pointer(a)),{
-        expectedVersion,idempotencyKey:runId.slice(0,48)+'_'+a.id+'_'+a.revision
+        createParents:true,expectedVersion,idempotencyKey:runId.slice(0,48)+'_'+a.id+'_'+a.revision
       })
     },
     async context(ref,{signal}={}) {

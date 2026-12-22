@@ -6,6 +6,8 @@ Start with [the local demo](../README.md#try-it-locally). It stores the same bri
 
 | I want to | Read | Try or inspect |
 | --- | --- | --- |
+| Connect D1, PostgreSQL, MongoDB or SQLite | [Database plugin](plugin.md) | [Adapter contract](../tools/plugin.d.mts) |
+| Give a personal assistant a revocable citation | [Agent integration](agents.md) | [Two-package demo](../examples/coral/agent.mjs) |
 | Save, stream or seek in a file | [Node and browser SDK](sdk.md) | [Client source](../packages/sdk/index.mjs) |
 | Use existing board permissions | [CORAL and Cloud-MCPFS](coral.md) | [Demo](../examples/coral/demo.mjs) |
 | Compare local files by size and SHA-256 | [Comparison and optional SQLite index](compare.md) | [Comparator](../tools/compare.mjs) |

@@ -5,6 +5,6 @@ export function coralAdapter(options:{client:BrineVault;orgId:string;principal:s
   refresh(ref:Pointer,source:Upload,options:NewAsset & {codec?:Codec}):Promise<Pointer>
   media(ref:Pointer,options?:{signal?:AbortSignal}):Promise<import('../../packages/sdk/media.mjs').MediaSource>
   range(ref:Pointer,start:number,endInclusive:number,signal?:AbortSignal):Promise<ReadableStream<Uint8Array>>
-  remember(ref:Pointer,memory:{writeFile(path:string,content:string,opts:{expectedVersion:number;idempotencyKey:string}):Promise<unknown>},options:{runId:string;expectedVersion:number}):Promise<unknown>
+  remember(ref:Pointer,memory:{writeFile(path:string,content:string,opts:{createParents:true;expectedVersion:number;idempotencyKey:string}):Promise<unknown>},options:{runId:string;expectedVersion:number}):Promise<unknown>
   context(ref:Pointer,options?:{signal?:AbortSignal}):Promise<{kind:'untrusted_evidence';citation:Pointer;text:string;external_egress:false}>
 }

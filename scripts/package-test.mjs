@@ -28,7 +28,7 @@ try {
     import {randomBytes} from 'node:crypto'
     import {serve} from 'brinevault/server'
     import {readFileSync} from 'node:fs'
-    for(const entry of ['sdk','browser','node','server','compare','projections','coral','cloudflare','replica','media','ffmpeg','aws'])
+    for(const entry of ['sdk','browser','node','server','compare','projections','plugin','coral','cloudflare','replica','media','ffmpeg','aws'])
       assert.ok(Object.keys(await import('brinevault/'+entry)).length)
     const token=randomBytes(32).toString('hex')
     const live=await serve({dir:'storage',port:0,credentials:[{token,workspace:'sample',principal:'user'}]})

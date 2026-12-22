@@ -1,9 +1,10 @@
 # Changelog
 
-## 0.1.0 release candidate
+## 0.1.0
 
-The source is available on GitHub. The npm registry release is pending.
+Install with `npm install brinevault@0.1.0`. The project targets supervised pilots.
 
+- Added [database adapters](docs/plugin.md) for SQLite, Cloudflare D1, PostgreSQL and MongoDB, plus a [working Cloud-MCPFS integration](docs/agents.md).
 - Added scoped exact-file and fixed-frame reuse, identity and gzip, verified streaming, transactional policy updates, backup, collection and a standalone Rust reader.
 - Added a multicore Node service with an optional persistent Rust byte engine, TypeScript declarations, browser workers and a bundled Rust WebAssembly decoder.
 - Added metadata, FTS5, offline semantic and hybrid retrieval, checkpointed SQL or document projections, a CORAL integration and Cloud-MCPFS evidence pointers.

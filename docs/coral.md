@@ -1,6 +1,6 @@
 # Integrate into CORAL
 
-Start at the existing upload boundary. CORAL owns the authenticated session, D1 asset row, organization membership, board ACLs, provider intake and credit decisions. BrineVault manages the bytes and their search permissions. Collection must not start analysis or bill an AI job.
+For a ready-made mapping table, use [the database plugin](plugin.md). If you already have one, start at the existing upload boundary. CORAL owns the authenticated session, D1 asset row, organization membership, board ACLs, provider intake and credit decisions. BrineVault manages the bytes and their search permissions. Collection must not start analysis or bill an AI job.
 
 ```js
 import { BrineVault } from 'brinevault/sdk'
@@ -32,11 +32,11 @@ Create this on the trusted side of the request. The credential must match **both
 [Cloud-MCPFS](https://github.com/Amon20044/cloud-mcpfs) gives an agent a scoped filesystem for its work. Use the run-specific working directory for pointers to evidence. Keep originals, bearer tokens and signed links out of long-lived agent memory.
 
 ```js
-await storage.remember(ref, runMemory, {runId, expectedVersion: 0})
+await storage.remember(ref, drive.vfs, {runId, expectedVersion: 0})
 const evidence = await storage.context(ref)
 ```
 
-Both calls need explicit model-context consent, self-hosted AI search, a ready text index, the current pin and a successful purpose check. The pointer goes to `/work/{runId}/{id}.json`. A context read returns at most 16 KiB of source bytes tagged as untrusted evidence. Recheck host authorization before forwarding evidence to any tool. External egress is disabled. Revocation stops future reads. The host must expire or delete copies already received.
+Here `drive` is an open Cloud-MCPFS drive for this trust boundary. Follow the [runnable agent example](agents.md) to create it. Both calls need explicit model-context consent, self-hosted AI search, a ready text index, the current pin and a successful purpose check. The pointer goes to `/work/{runId}/{id}.json`. A context read returns at most 16 KiB of source bytes tagged as untrusted evidence. Recheck host authorization before forwarding evidence to any tool. External egress is disabled. Revocation stops future reads. The host must expire or delete copies already received.
 
 ## Rollout
 

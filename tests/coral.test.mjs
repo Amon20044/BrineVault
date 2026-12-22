@@ -25,6 +25,8 @@ test('P03 P06 S02: live offline model and Cloud-MCPFS pointers are revocable',as
   const [write]=await coral.remember(ref,{writeFile:async(...args)=>[args]},{runId:'session1',expectedVersion:0})
   assert.equal(write[0],'/work/session1/'+ref.id+'.json')
   assert.deepEqual(JSON.parse(write[1]),ref)
+  assert.equal(write[2].createParents,true,'a new Cloud-MCPFS drive has no run directory')
+  assert.equal(write[2].expectedVersion,0)
   assert.equal((await coral.context(ref)).text,input.toString())
   allowed=false
   await assert.rejects(coral.context(ref),{code:'access_denied'})

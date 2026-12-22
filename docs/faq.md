@@ -66,8 +66,16 @@ BrineVault does not encrypt the vault itself. Use an encrypted volume, TLS and p
 
 ## Where can I install it and which license applies?
 
-Build the local npm tarball from the [source checkout](../README.md#install-the-library). The 0.1.0 candidate has no third-party JavaScript runtime dependencies. The project uses [GPL-3.0-or-later](../LICENSE). Review the [separate component notices](../NOTICE) before redistributing a build. The npm registry release is pending.
+Run `npm install brinevault@0.1.0` and follow the [local quickstart](../README.md#try-it-locally). The [npm package](https://www.npmjs.com/package/brinevault) has no third-party JavaScript runtime dependencies. The project uses [GPL-3.0-or-later](../LICENSE). Review the [separate component notices](../NOTICE) before redistributing a build.
+
+## How do I connect a database I already use?
+
+Use [the storage plugin](plugin.md) with an existing PostgreSQL pool, MongoDB collection, D1 binding or Node SQLite connection. Keep your normal authentication and authorization checks. The database stores a reference per workspace, principal and application record. The live vault owns the original.
+
+## Will it cut my memory cost by 90%?
+
+The [ten-board test](../research/bench-reuse.json) saved 89.63% of stored bytes when one 4 MiB original replaced ten independent copies. This measures disk use. To estimate a bill, measure your own reuse, storage class, backups, requests, transfer and worker memory. A [separate 10 GiB test](../research/scale-unique-10g.json) measured peak Node memory during streaming.
 
 ## Is it ready for production?
 
-Use the current candidate for a supervised pilot with a rollback path. Review the [27 acceptance cases](../acceptance.csv), especially cloud recovery, browser coverage and concurrent updates. Test restore from an independent backup and replay your workload before making it the only copy of a file.
+Use 0.1.0 for a supervised pilot with a rollback path. Review the [27 acceptance cases](../acceptance.csv), especially cloud recovery, browser coverage and concurrent updates. Test restore from an independent backup and replay your workload before making it the only copy of a file.

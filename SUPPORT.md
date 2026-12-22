@@ -1,12 +1,14 @@
 # Support and compatibility
 
-This is a pre-release for development and supervised pilots. There is no production SLA. The current support target is one private POSIX host per live catalog and one scoped session per client.
+Version 0.1.0 is for development and supervised pilots. There is no production SLA. The current support target is one private POSIX host per live catalog and one scoped session per client.
 
 | Surface | Evidence | Remaining work |
 | --- | --- | --- |
 | macOS arm64 | Node 26.15.1, native Rust 1.100.1, browser, package install and recovery | Independent hardware and long-duration load |
-| Linux arm64 | Dockerized Rust helper, Node API, persistent volume restart, stateless decoder and FFmpeg | Full native reader matrix and amd64 host |
-| Windows | Portable Rust code and SDK CI job specified | No native restore or POSIX file comparator claim |
+| Linux x64 | [Hosted native, WASM and Node checks](https://github.com/Amon20044/BrineVault/actions/runs/51097320102) | VPS deployment with live data |
+| Application databases | SQLite and HTTP integration, D1, PostgreSQL and MongoDB client contracts | Live D1, PostgreSQL and MongoDB drills |
+| Linux arm64 | Dockerized Rust helper, Node API, persistent volume restart, stateless decoder and FFmpeg | Independent Linux arm64 host |
+| Windows | Portable Rust and SDK checks passed on Windows CI | No native restore or POSIX file comparator claim |
 | Browser | Chromium worker restore, actual VP9 and Opus sample decode, mobile-width layout | Firefox, WebKit, low-memory devices, offline caching |
 | Workers | Gateway and private decoder contracts in Node | Live workerd, R2, IAM and Container deployment |
 | S3 family | RustFS Docker benchmark and R2/S3 adapter contract tests | Independent MinIO, AWS and R2 drills |

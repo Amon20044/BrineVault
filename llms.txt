@@ -2,7 +2,7 @@
 
 > An open-source Node.js library and self-hosted service for workspace-scoped file deduplication, verified streaming and per-reference search permissions. Browser clients can restore data in a Web Worker with a bundled Rust WebAssembly decoder.
 
-Version 0.1.0 is a pilot candidate licensed under GPL-3.0-or-later. Build the npm package from source. The live catalog requires a persistent local host. Amazon S3 and Cloudflare R2 are snapshot and recovery targets. Indexing and model context start off. The vault does not encrypt data at rest.
+Install `brinevault@0.1.0` with npm for a supervised pilot. GPL-3.0-or-later. Use `brinevault/sdk` for streams and `brinevault/plugin` for a scoped application mapping. Add `cloud-mcpfs@0.1.0` only for agent workspaces. The live catalog requires a persistent local host. Amazon S3 and Cloudflare R2 are snapshot and recovery targets. Indexing and model context start off. The vault does not encrypt data at rest.
 
 ## Getting started
 
@@ -10,6 +10,17 @@ Version 0.1.0 is a pilot candidate licensed under GPL-3.0-or-later. Build the np
 - [Who should use BrineVault](https://github.com/Amon20044/BrineVault/blob/main/docs/use-cases.md)
 - [Frequently asked questions](https://github.com/Amon20044/BrineVault/blob/main/docs/faq.md)
 - [Documentation index](https://github.com/Amon20044/BrineVault/blob/main/docs/README.md)
+
+## Application and agent recipes
+
+- [Connect SQLite, PostgreSQL, MongoDB or Cloudflare D1](https://github.com/Amon20044/BrineVault/blob/main/docs/plugin.md)
+- [Personal AI agents and revocation](https://github.com/Amon20044/BrineVault/blob/main/docs/agents.md)
+- [Executable two-package demo](https://github.com/Amon20044/BrineVault/blob/main/examples/coral/agent.mjs)
+- [TypeScript plugin contract](https://github.com/Amon20044/BrineVault/blob/main/tools/plugin.d.mts)
+- [S3 and R2 recovery](https://github.com/Amon20044/BrineVault/blob/main/docs/replica.md)
+- [EC2 instance roles and S3 audio streams](https://github.com/Amon20044/BrineVault/blob/main/docs/ec2.md)
+- [Mediabunny and FFmpeg audio and video](https://github.com/Amon20044/BrineVault/blob/main/docs/media.md)
+- [Size and SHA-256 comparison](https://github.com/Amon20044/BrineVault/blob/main/docs/compare.md)
 
 ## Interfaces and security
 
@@ -22,7 +33,7 @@ Version 0.1.0 is a pilot candidate licensed under GPL-3.0-or-later. Build the np
 
 ## Evidence and limits
 
-- [Storage benchmarks](https://github.com/Amon20044/BrineVault/blob/main/docs/benchmarks.md): The 98.95% figure requires 100 references to one 4 MiB original. The mixed synthetic workload saved 34.58%. These are byte measurements.
+- [Storage benchmarks](https://github.com/Amon20044/BrineVault/blob/main/docs/benchmarks.md): Reusing one 4 MiB original on ten boards saved 89.63% including the catalog. The 98.95% figure requires 100 references to one 4 MiB original. The mixed synthetic workload saved 34.58%. These are byte measurements.
 - [Load tests](https://github.com/Amon20044/BrineVault/blob/main/docs/load.md): Includes failed attempts, overload, recovery, machine limits and synthetic workloads.
 - [Platform coverage](https://github.com/Amon20044/BrineVault/blob/main/SUPPORT.md)
 - [Acceptance cases](https://github.com/Amon20044/BrineVault/blob/main/acceptance.csv)

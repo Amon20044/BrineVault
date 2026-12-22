@@ -1,6 +1,6 @@
-# Release candidate procedure
+# Reproduce the BrineVault npm package
 
-The package name `brinevault` is provisional. Source is hosted at [Amon20044/BrineVault](https://github.com/Amon20044/BrineVault). Recheck npm scope ownership, rights to the mark, license obligations and vulnerability feeds at release time. No publishing token is needed for any local step.
+The [npm package](https://www.npmjs.com/package/brinevault) is `brinevault`. Source is hosted at [Amon20044/BrineVault](https://github.com/Amon20044/BrineVault). Recheck npm scope ownership, rights to the mark, license obligations and vulnerability feeds at release time. No publishing token is needed for any local step.
 
 ## Reproduce from source
 

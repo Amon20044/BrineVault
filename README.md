@@ -1,31 +1,36 @@
-<p align="center"><img src="brand/card.svg" width="920" alt="BrineVault. Keep every byte. Choose what AI can find."></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Amon20044/BrineVault/main/brand/card.svg" width="920" alt="BrineVault. Keep every byte. Choose what AI can find."></p>
 
 # BrineVault
 
-**BrineVault is an open-source file deduplication library and self-hosted storage service for Node.js and browsers.** Store a file once per workspace, reuse it across projects and restore the exact original. Each reference has its own search permissions.
+**Store one original across ten boards and use almost 90% less storage.** In our [controlled reuse test](docs/benchmarks.md#how-much-does-reuse-alone-save), ten copies of the same 4 MiB file went from 40 MiB to 4.15 MiB including the full catalog. That saves **89.63% of stored bytes**. A mixed workspace saved **34.58%**. One unique file cost 3.71% extra. RAM, bandwidth and cloud bills depend on how you run it.
 
-For example, a producer can put the same clip on ten boards and keep one original. A private transcript can stay out of search while an approved copy appears in the team's results. Revoking search access leaves the file available for authorized playback.
+BrineVault is an open-source file deduplication and lossless storage library for Node.js, browsers and Cloudflare Workers. Reuse an original across projects, stream only the parts you need and choose which references an AI agent may search or cite. Uploading a file starts no AI work.
 
-[Quickstart](#try-it-locally) · [Who should use it](docs/use-cases.md) · [FAQ](docs/faq.md) · [Benchmarks](docs/benchmarks.md) · [Documentation](docs/README.md)
+[Install](#try-it-locally) · [Connect a database](docs/plugin.md) · [Personal AI agents](docs/agents.md) · [Benchmarks](docs/benchmarks.md) · [FAQ](docs/faq.md) · [All guides](docs/README.md) · [llms.txt](llms.txt)
 
-**0.1.0 release candidate** for supervised pilots. [GPL-3.0-or-later](LICENSE) · [Platform support](SUPPORT.md) · [27 acceptance cases](acceptance.csv)
+[**npm 0.1.0**](https://www.npmjs.com/package/brinevault/v/0.1.0) for supervised pilots · [GPL-3.0-or-later](LICENSE) · [Platform support](SUPPORT.md) · [27 acceptance cases](acceptance.csv)
 
 ## Try it locally
 
-Use Node.js 26.15.1 on macOS or Linux. The demo needs no npm install, cloud account, Docker image or model API key.
+Use Node.js 26.15.1 on macOS or Linux. Run this in a new project. No cloud account, model key, Docker container or native build is required.
 
 ```sh
-git clone https://github.com/Amon20044/BrineVault.git
-cd BrineVault
-node examples/coral/demo.mjs
-./bv serve --demo
+npm install brinevault@0.1.0
+node node_modules/brinevault/examples/coral/demo.mjs
 ```
 
-The [demo](examples/coral/demo.mjs) runs a complete storage test. Look for `PASS` after it verifies both copies, revokes search, deletes one reference and checks the survivor.
+Look for `PASS`. The [demo](examples/coral/demo.mjs) stores two copies, revokes search, deletes one reference and checks the survivor.
 
-Open [the local vault](http://127.0.0.1:8787) for the interactive demo. Start with the sample, allow text search, find “campaign”, then turn search off and restore the file. Use synthetic data. Any process on this computer can join the demo. Stop it with Ctrl+C to discard its temporary storage.
+For a personal agent, add [Cloud-MCPFS](https://www.npmjs.com/package/cloud-mcpfs) and run the [two-package example](examples/coral/agent.mjs). It gives the agent a reference to an approved brief, withdraws permission and verifies that the next read fails.
 
-![BrineVault running locally with four synthetic files, storage totals and search controls](docs/vault.png)
+```sh
+npm install cloud-mcpfs@0.1.0
+node node_modules/brinevault/examples/coral/agent.mjs
+```
+
+For a browser demo, run `npx --no-install bv serve --demo` and open [the local vault](http://127.0.0.1:8787). Start with the sample, allow text search, find “campaign”, then turn search off and restore the file. Use synthetic data. Any process on this computer can join the demo. Stop it with Ctrl+C to discard its temporary storage.
+
+![BrineVault running locally with four synthetic files, storage totals and search controls](https://raw.githubusercontent.com/Amon20044/BrineVault/main/docs/vault.png)
 
 ## Who should use BrineVault?
 
@@ -39,46 +44,27 @@ Open [the local vault](http://127.0.0.1:8787) for the interactive demo. Start wi
 
 A workload made mostly of unique, already compressed files may take more space. The live catalog needs one persistent host. Read [when to use a different approach](docs/use-cases.md#when-a-smaller-tool-is-enough) before migrating.
 
-## Install the library
+## Plug it into an existing app
 
-The npm registry release is pending. Build the package from the cloned repository, then install it in your application. Replace `/path/to/BrineVault` with your checkout path.
-
-```sh
-# In BrineVault
-npm pack --ignore-scripts --offline
-
-# In your application
-npm install --ignore-scripts --offline /path/to/BrineVault/brinevault-0.1.0.tgz
-npx --no-install bv help
-```
-
-Save this as `example.mjs` in a fresh project and run `node example.mjs`. It verifies the restored bytes, checks a search result, withdraws permission and checks the remaining reference. A successful run exits without output.
+A CORAL board already has a database, a signed-in member and a permission check. Pass those to the [storage plugin](docs/plugin.md). Create the reference table once with `referenceSchema`. The example uses an existing Cloudflare D1 binding, an authenticated BrineVault SDK client and your application's permission callback.
 
 ```js
-import assert from 'node:assert/strict'
-import { Vault } from 'brinevault'
+import { d1References, storagePlugin } from 'brinevault/plugin'
 
-const vault = new Vault('./my-vault')
-const ctx = {workspace: 'coral', principal: 'editor'}
-try {
-  vault.grant(ctx) // Trusted bootstrap only. Authenticate callers in your app.
-  const bytes = Buffer.from('Campaign brief • shot 08\r\n')
-  const asset = await vault.put(ctx, [bytes], {name: 'brief.md'})
-  const copy = vault.reference(ctx, asset.id, {name: 'Board copy'})
-  const restored = Buffer.concat(await Array.fromAsync(vault.stream(ctx, copy.id)))
-  assert.deepEqual(restored, bytes)
-  const enabled = vault.update(ctx, asset.id, {database: 'fulltext'})
-  await vault.drain()
-  assert.ok(vault.search(ctx, 'campaign').items.some(hit => hit.id === asset.id))
-  vault.update(ctx, asset.id, {database: 'off'}, enabled)
-  assert.equal(vault.search(ctx, 'campaign').items.some(hit => hit.id === asset.id), false)
-  assert.equal((await vault.verify(ctx, copy.id)).verified, true)
-} finally {
-  vault.close()
-}
+const files = storagePlugin({
+  client,
+  references: d1References(env.DB),
+  workspace: session.orgId,
+  principal: session.memberId,
+  authorize: request => canAccess(session, request)
+})
+
+const ref = await files.save(cardId, request.body, {
+  name: 'brief.txt', requestId: operationId
+})
 ```
 
-Use a fresh directory for this example. The embedded API uses synchronous SQLite and filesystem operations. Run it in a dedicated thread for interactive work. The HTTP service already provides a bounded worker pool. For large files, pass a readable stream to `put` and stream into a temporary destination instead of concatenating bytes.
+The app keeps `{ id, version, revision }`. On the next request, `await files.stream(cardId)` returns a verified stream. Choose `postgresReferences(pool)`, `mongoReferences(collection)` or `sqliteReferences(db)` to use a different database. The [setup guide](docs/plugin.md) includes the schema, MongoDB unique index, retries, conflict handling and R2 example. Keep service credentials on the trusted side of the application.
 
 ## Choose your integration
 
@@ -87,6 +73,7 @@ Use a fresh directory for this example. The embedded API uses synchronous SQLite
 | `brinevault` or `brinevault/node` | Embedded Node vault, policies, verified local restore, recovery |
 | `brinevault/server` | Node API, background indexing, authenticated ranges and browser UI |
 | `brinevault/sdk` or `brinevault/browser` | [Browser and service client](docs/sdk.md), async streaming, restore workers, [Parquet footer and random reads](docs/sdk.md) |
+| `brinevault/plugin` | [Attach storage to a record](docs/plugin.md) with SQLite, D1, PostgreSQL or MongoDB and current authorization checks |
 | `brinevault/coral` | [Collect, refresh, read and cite](docs/coral.md) with membership checks and Cloud-MCPFS pointers |
 | `brinevault/media` and `brinevault/ffmpeg` | [Mediabunny playback and isolated FFmpeg previews](docs/media.md) |
 | `brinevault/cloudflare` | [Worker gateway and optional stateless decoder Container](docs/cloudflare.md) |
@@ -101,10 +88,11 @@ Browser and Worker root exports select the SDK. Prefer explicit subpaths in full
 
 The answer depends on how often you reuse the same bytes. The first 4 MiB file cost 3.71% extra in our controlled test. Two references to that file saved 48.14% compared with keeping two independent copies.
 
-![Net savings for one 4 MiB original including the full catalog. One reference costs 3.71% extra, ten save 89.63% and a hundred save 98.95%.](brand/reuse.svg)
+![Net savings for one 4 MiB original including the full catalog. One reference costs 3.71% extra, ten save 89.63% and a hundred save 98.95%.](https://raw.githubusercontent.com/Amon20044/BrineVault/main/brand/reuse.svg)
 
 | Measurement | Result | Included costs |
 | --- | ---: | --- |
+| [One asset on ten boards](research/bench-reuse.json) | **89.63%** | Ten references to one identical 4 MiB file, search off, payload and full catalog |
 | [One asset on 100 boards](research/bench-reuse.json) | **98.95%** | 100 references to one identical 4 MiB file, search off, payload and full catalog |
 | [Mixed local corpus](research/bench-synthetic.json) | **34.58%** | Ten synthetic references, payload and full catalog |
 | [Docker RustFS](research/bench-rustfs.json) | **64.32%** | Five synthetic references in two scopes, objects and manifests only |
@@ -117,9 +105,17 @@ These percentages measure stored bytes on different workloads. Search indexes, b
 
 In a two-core, 512 MiB local Docker test, all 13,184 mixed SDK operations passed byte, digest or authorization checks. At eight concurrent clients p95 was 119 ms. At 64 clients it rose to 686 ms. The separate [scheduled HTTP test](docs/load.md) shows where rate limiting begins and how the service recovers.
 
-![Measured latency by SDK concurrency](brand/load.svg)
+![Measured latency by SDK concurrency](https://raw.githubusercontent.com/Amon20044/BrineVault/main/brand/load.svg)
 
 The separate HTTP test served 80 small requests per second at 8.79 ms p95 with no failed requests. At 900 per second, 22.37% received HTTP 429. The recovery run at 80 per second had no failures. [See the rate limits and recovery chart](docs/load.md#rerun-with-the-docker-queue-set-to-48).
+
+## How compression and decoding work
+
+By default the encoder keeps recognized media and Parquet bytes unchanged. It tries gzip level 6 on text in independent frames up to 1 MiB. A compressed frame must save at least 32 bytes and 3% after overhead. The writer verifies the round trip. The [format guide](docs/format.md) explains exact limits.
+
+A browser worker can decode gzip with the bundled Rust WebAssembly module. The SDK can use a verified server range if local decoding is unavailable. For audio and video, [Mediabunny and the isolated FFmpeg job](docs/media.md) handle playback and previews separately. Restoring the original never requires a media codec.
+
+In a [10 GiB unique-data run](research/scale-unique-10g.json), the Rust-backed service verified 335.86 MiB/s. Peak Node memory was 220.7 MiB, excluding Rust helpers. This was a local measurement on one Apple M5.
 
 ## How it works
 
@@ -127,7 +123,7 @@ The separate HTTP test served 80 small requests per second at 8.79 ms p95 with n
 2. **Read.** The browser or server requests the frames it needs. A full restore also checks the original length and SHA-256 digest.
 3. **Search.** A separate worker indexes permitted text. The service checks the current reference and access policy before returning a result.
 
-![Storage, authorization and reader layers](brand/layers.svg)
+![Storage, authorization and reader layers](https://raw.githubusercontent.com/Amon20044/BrineVault/main/brand/layers.svg)
 
 [Architecture](docs/architecture.md) · [Format v1](docs/format.md) · [Policy and offline search](docs/policy.md) · [HTTP API](docs/api.md) · [Research](docs/research.md)
 
@@ -141,9 +137,11 @@ Workspace membership and ownership are checked on each reference. Search, model 
 
 **Will the browser change my video?** Restoring returns the original bytes. Playback depends on track support. The [media guide](docs/media.md) covers browser decoding and isolated FFmpeg previews.
 
-[Read all 17 answers](docs/faq.md) · [Check the supported platforms](SUPPORT.md) · [Report a security issue privately](https://github.com/Amon20044/BrineVault/security/advisories/new)
+[Read all 19 answers](docs/faq.md) · [Check the supported platforms](SUPPORT.md) · [Report a security issue privately](https://github.com/Amon20044/BrineVault/security/advisories/new)
 
 ## Development and operations
+
+Clone [the source repository](https://github.com/Amon20044/BrineVault) to run the following commands.
 
 | Goal | Run in the repository |
 | --- | --- |
