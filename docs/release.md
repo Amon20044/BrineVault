@@ -2,6 +2,16 @@
 
 The [npm package](https://www.npmjs.com/package/brinevault) is `brinevault`. Source is hosted at [Amon20044/BrineVault](https://github.com/Amon20044/BrineVault). Recheck npm scope ownership, rights to the mark, license obligations and vulnerability feeds at release time. No publishing token is needed for any local step.
 
+## Verify the published build
+
+The public `brinevault@0.1.0` archive was built from [19c32dd](https://github.com/Amon20044/BrineVault/tree/19c32dde4f40599846874e37b7bd6cc45b14f670). That commit passed [Linux, macOS and Windows checks](https://github.com/Amon20044/BrineVault/actions/runs/51103840457). Use it for byte-for-byte reproduction. Main also carries later documentation and adapter checks.
+
+```sh
+npm view brinevault@0.1.0 dist.integrity
+```
+
+Compare the registry response with `sha512-h0n3o8FwDHIW6pv3oa1iZ029vxAclLRMlB1nZytRqisVD+sFrEG13Fhdd4wWdI/fm+orhlZEJcT8ahhZLwxnmQ==`. A verified installation in a fresh directory ran both [the CORAL demo](../examples/coral/demo.mjs) and [the agent revocation demo](../examples/coral/agent.mjs).
+
 ## Reproduce from source
 
 Run `./scripts/verify-local.sh` to execute the source and package checks below in sequence.

@@ -9,7 +9,7 @@ The plugin accepts existing clients. There is no database driver to install, no 
 Use a fresh project and Node 26.15.1. This example creates a local service, a real in-memory SQLite application table and a disposable Cloud-MCPFS drive. No external model or cloud account is involved.
 
 ```sh
-npm install brinevault@0.1.0 cloud-mcpfs@0.1.0
+npm install --save-exact brinevault@0.1.0 cloud-mcpfs@0.1
 node node_modules/brinevault/examples/coral/agent.mjs
 ```
 
@@ -138,6 +138,19 @@ The host callback receives `{ workspace, principal, slot, action, id? }`. Check 
 A vault upload and a database commit are independent. Record an outbox entry before sending data. Retry an interrupted save with the same principal, request ID, options and bytes. Reconcile unmatched uploads before collection. Never delete an asset solely because a mapping write failed.
 
 On `reference_conflict` fetch the current mapping and resolve the conflict explicitly. On `stale_reference` recheck permissions and use `attach` with the old mapping and the authorized new pin. On `access_denied` or `reference_missing` return the application's usual private-resource response. Avoid revealing which other records exist. Cancelling an in-flight operation or removing already copied excerpts remains the host's responsibility.
+
+## Check a real database before switching traffic
+
+Create the table or unique index in an isolated test database. Copy [check-references.mjs](../scripts/check-references.mjs) from this repository next to your integration test. The helper accepts the same `references` instance you pass to the plugin. It uses Web Crypto and no driver imports.
+
+```js
+import { checkReferences } from './check-references.mjs'
+
+const report = await checkReferences(references)
+console.log(report)
+```
+
+Expect `isolated`, `idempotent` and `cleaned` to be true and `winners` to be 1. The check creates one synthetic mapping. It tries two competing updates against the same original, rejects a stale delete and removes its test row conditionally. Use a consistent read connection for this check. On an interruption, inspect the isolated test namespace before retrying.
 
 ## What was tested?
 

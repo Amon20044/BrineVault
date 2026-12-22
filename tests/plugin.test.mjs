@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { DatabaseSync } from 'node:sqlite'
 import { randomBytes } from 'node:crypto'
+import { checkReferences } from '../scripts/check-references.mjs'
 import { setup } from './helpers.mjs'
 import { serve } from '../src/server.mjs'
 import { BrineVault } from '../packages/sdk/index.mjs'
@@ -51,6 +52,9 @@ function mongo(){
 }
 for(const kind of ['SQLite','PostgreSQL','D1','MongoDB'])test(kind+' reference contract isolates workspaces and rejects stale writes',async t=>{
   const refs=kind==='MongoDB'?mongo():sql(t,kind)
+  assert.deepEqual(await checkReferences(refs), {
+    isolated:true, idempotent:true, concurrentWriters:2, winners:1, cleaned:true
+  })
   const slot='campaign-1'
   assert.equal(await refs.get(actor,slot),null)
   assert.deepEqual(await refs.put(actor,slot,{...first,token:'omitted'}),first)

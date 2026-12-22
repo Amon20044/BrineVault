@@ -24,7 +24,7 @@ Look for `PASS`. The [demo](examples/coral/demo.mjs) stores two copies, revokes 
 For a personal agent, add [Cloud-MCPFS](https://www.npmjs.com/package/cloud-mcpfs) and run the [two-package example](examples/coral/agent.mjs). It gives the agent a reference to an approved brief, withdraws permission and verifies that the next read fails.
 
 ```sh
-npm install cloud-mcpfs@0.1.0
+npm install --save-exact cloud-mcpfs@0.1
 node node_modules/brinevault/examples/coral/agent.mjs
 ```
 

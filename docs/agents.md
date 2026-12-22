@@ -5,7 +5,7 @@ A personal assistant may need to cite the latest approved project brief tomorrow
 ## Test revocation
 
 ```sh
-npm install brinevault@0.1.0 cloud-mcpfs@0.1.0
+npm install --save-exact brinevault@0.1.0 cloud-mcpfs@0.1
 node node_modules/brinevault/examples/coral/agent.mjs
 ```
 

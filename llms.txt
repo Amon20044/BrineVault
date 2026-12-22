@@ -2,7 +2,7 @@
 
 > An open-source Node.js library and self-hosted service for workspace-scoped file deduplication, verified streaming and per-reference search permissions. Browser clients can restore data in a Web Worker with a bundled Rust WebAssembly decoder.
 
-Install `brinevault@0.1.0` with npm for a supervised pilot. GPL-3.0-or-later. Use `brinevault/sdk` for streams and `brinevault/plugin` for a scoped application mapping. Add `cloud-mcpfs@0.1.0` only for agent workspaces. The live catalog requires a persistent local host. Amazon S3 and Cloudflare R2 are snapshot and recovery targets. Indexing and model context start off. The vault does not encrypt data at rest.
+Install `brinevault@0.1.0` with npm for a supervised pilot. GPL-3.0-or-later. Use `brinevault/sdk` for streams and `brinevault/plugin` for a scoped application mapping. Add `cloud-mcpfs@0.1` only for agent workspaces. The live catalog requires a persistent local host. Amazon S3 and Cloudflare R2 are snapshot and recovery targets. Indexing and model context start off. The vault does not encrypt data at rest.
 
 ## Getting started
 
