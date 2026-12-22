@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="550" viewBox="0 0 1200 550" role="img" aria-labelledby="t d">
+<title id="t">Net storage saved by reusing one 4 MiB file</title>
+<desc id="d">Savings include the whole SQLite catalog. The first copy costs extra. Each additional reference uses the same original. See the table for exact byte counts.</desc>
+<rect x="0" y="0" width="1200" height="550" rx="24" fill="#F7F9F6"/>
+<g font-family="Inter,system-ui,sans-serif">
+<text x="52" y="53" text-anchor="start" font-size="16" font-weight="700" fill="#097965">BRINEVAULT   /   STORAGE</text>
+<text x="52" y="103" text-anchor="start" font-size="38" font-weight="680" fill="#10243A">When does a second copy pay off?</text>
+<text x="52" y="144" text-anchor="start" font-size="20" font-weight="450" fill="#4D6372">One 4 MiB file in one workspace. Includes the full catalog. Search is off.</text>
+<text x="52" y="201" text-anchor="start" font-size="15" font-weight="650" fill="#4D6372">REFERENCES</text>
+<text x="1144" y="201" text-anchor="end" font-size="15" font-weight="650" fill="#4D6372">NET SAVED</text>
+<text x="300" y="201" text-anchor="middle" font-size="16" font-weight="550" fill="#4D6372">0%</text>
+<rect x="300" y="218" width="1.5" height="242" rx="0" fill="#839C99"/>
+<text x="447.5" y="201" text-anchor="middle" font-size="16" font-weight="550" fill="#4D6372">25%</text>
+<rect x="447.5" y="218" width="1.5" height="242" rx="0" fill="#DDE6E3"/>
+<text x="595" y="201" text-anchor="middle" font-size="16" font-weight="550" fill="#4D6372">50%</text>
+<rect x="595" y="218" width="1.5" height="242" rx="0" fill="#DDE6E3"/>
+<text x="742.5" y="201" text-anchor="middle" font-size="16" font-weight="550" fill="#4D6372">75%</text>
+<rect x="742.5" y="218" width="1.5" height="242" rx="0" fill="#DDE6E3"/>
+<text x="890" y="201" text-anchor="middle" font-size="16" font-weight="550" fill="#4D6372">100%</text>
+<rect x="890" y="218" width="1.5" height="242" rx="0" fill="#DDE6E3"/>
+<text x="52" y="247" text-anchor="start" font-size="22" font-weight="610" fill="#10243A">1</text>
+<rect x="278.10546875" y="230" width="21.89453125" height="20" rx="4" fill="#9E4926"/>
+<text x="1144" y="247" text-anchor="end" font-size="23" font-weight="690" fill="#9E4926">-3.71%</text>
+<text x="52" y="297" text-anchor="start" font-size="22" font-weight="610" fill="#10243A">2</text>
+<rect x="300" y="280" width="284.052734375" height="20" rx="4" fill="#097965"/>
+<text x="1144" y="297" text-anchor="end" font-size="23" font-weight="690" fill="#097965">48.14%</text>
+<text x="52" y="347" text-anchor="start" font-size="22" font-weight="610" fill="#10243A">10</text>
+<rect x="300" y="330" width="528.810546875" height="20" rx="4" fill="#097965"/>
+<text x="1144" y="347" text-anchor="end" font-size="23" font-weight="690" fill="#097965">89.63%</text>
+<text x="52" y="397" text-anchor="start" font-size="22" font-weight="610" fill="#10243A">20</text>
+<rect x="300" y="380" width="559.34765625" height="20" rx="4" fill="#097965"/>
+<text x="1144" y="397" text-anchor="end" font-size="23" font-weight="690" fill="#097965">94.80%</text>
+<text x="52" y="447" text-anchor="start" font-size="22" font-weight="610" fill="#10243A">100</text>
+<rect x="300" y="430" width="583.79462890625" height="20" rx="4" fill="#097965"/>
+<text x="1144" y="447" text-anchor="end" font-size="23" font-weight="690" fill="#097965">98.95%</text>
+<text x="52" y="510" text-anchor="start" font-size="18" font-weight="450" fill="#4D6372">Baseline: one full copy per reference. Replicas, backups and request charges are excluded.</text>
+</g></svg>

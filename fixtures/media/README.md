@@ -1,0 +1,1 @@
+Original 1.5-second test pattern and synthetic 440 Hz tones. Reproduce with [the fixture script](../../scripts/media-fixtures.sh). The two-second audio-only fixtures cover MP3 and FLAC. Audio inside the video fixtures covers Opus and AAC. These files contain no recordings or user data. Encoders may generate different container metadata on each run.

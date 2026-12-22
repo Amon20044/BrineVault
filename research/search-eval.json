@@ -1,0 +1,121 @@
+{
+  "corpus": "20 synthetic scenes, supplied captions and OCR labels",
+  "queries": 100,
+  "model": "9fc7cdb69aa128b40064914f6d256a3d6fc04290474d3a6003bfa2743ddb0a59",
+  "metrics": {
+    "lexical": {
+      "overall": {
+        "recall5": 0.79,
+        "mrr10": 0.79,
+        "ndcg10": 0.79,
+        "citationAt1": 0.79
+      },
+      "english": {
+        "recall5": 0.95,
+        "mrr10": 0.95,
+        "ndcg10": 0.95,
+        "citationAt1": 0.95
+      },
+      "paraphrase": {
+        "recall5": 0,
+        "mrr10": 0,
+        "ndcg10": 0,
+        "citationAt1": 0
+      },
+      "hindi": {
+        "recall5": 1,
+        "mrr10": 1,
+        "ndcg10": 1,
+        "citationAt1": 1
+      },
+      "ocrIdentifier": {
+        "recall5": 1,
+        "mrr10": 1,
+        "ndcg10": 1,
+        "citationAt1": 1
+      },
+      "timestamp": {
+        "recall5": 1,
+        "mrr10": 1,
+        "ndcg10": 1,
+        "citationAt1": 1
+      }
+    },
+    "semantic": {
+      "overall": {
+        "recall5": 0.4,
+        "mrr10": 0.3808,
+        "ndcg10": 0.3856,
+        "citationAt1": 0.37
+      },
+      "english": {
+        "recall5": 1,
+        "mrr10": 1,
+        "ndcg10": 1,
+        "citationAt1": 1
+      },
+      "paraphrase": {
+        "recall5": 1,
+        "mrr10": 0.9042,
+        "ndcg10": 0.9281,
+        "citationAt1": 0.85
+      },
+      "hindi": {
+        "recall5": 0,
+        "mrr10": 0,
+        "ndcg10": 0,
+        "citationAt1": 0
+      },
+      "ocrIdentifier": {
+        "recall5": 0,
+        "mrr10": 0,
+        "ndcg10": 0,
+        "citationAt1": 0
+      },
+      "timestamp": {
+        "recall5": 0,
+        "mrr10": 0,
+        "ndcg10": 0,
+        "citationAt1": 0
+      }
+    },
+    "hybrid": {
+      "overall": {
+        "recall5": 1,
+        "mrr10": 0.9808,
+        "ndcg10": 0.9856,
+        "citationAt1": 0.97
+      },
+      "english": {
+        "recall5": 1,
+        "mrr10": 1,
+        "ndcg10": 1,
+        "citationAt1": 1
+      },
+      "paraphrase": {
+        "recall5": 1,
+        "mrr10": 0.9042,
+        "ndcg10": 0.9281,
+        "citationAt1": 0.85
+      },
+      "hindi": {
+        "recall5": 1,
+        "mrr10": 1,
+        "ndcg10": 1,
+        "citationAt1": 1
+      },
+      "ocrIdentifier": {
+        "recall5": 1,
+        "mrr10": 1,
+        "ndcg10": 1,
+        "citationAt1": 1
+      },
+      "timestamp": {
+        "recall5": 1,
+        "mrr10": 1,
+        "ndcg10": 1,
+        "citationAt1": 1
+      }
+    }
+  }
+}

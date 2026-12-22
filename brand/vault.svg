@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 300" fill="none" role="img" aria-labelledby="title">
+<title id="title">Three transparent storage layers with a checked shield</title>
+<defs>
+  <linearGradient id="top" x1=".2" y1="0" x2=".7" y2="1">
+    <stop stop-color="#c2fff3"/><stop offset=".43" stop-color="#55e1c5"/><stop offset="1" stop-color="#1baf99"/>
+  </linearGradient>
+  <linearGradient id="rim">
+    <stop stop-color="#69ebcf"/><stop offset=".48" stop-color="#187664"/><stop offset=".51" stop-color="#36d6ae"/><stop offset="1" stop-color="#1a8a80"/>
+  </linearGradient>
+  <linearGradient id="glass" x2=".85" y2="1">
+    <stop stop-color="#268f86"/><stop offset=".64" stop-color="#0e504e"/><stop offset="1" stop-color="#197a75"/>
+  </linearGradient>
+  <pattern id="mesh" width="60" height="30" patternUnits="userSpaceOnUse">
+    <path d="M0 15 30 0l30 15-30 15z" stroke="#69e3cf" stroke-opacity=".15" stroke-width=".7"/>
+    <circle cx="30" cy=".5" r="1" fill="#69e3cf" opacity=".5"/>
+  </pattern>
+  <linearGradient id="fade"><stop/><stop offset=".34" stop-color="white"/><stop offset=".84" stop-color="white"/><stop offset="1"/></linearGradient>
+  <mask id="mask"><rect width="550" height="300" fill="url(#fade)"/></mask>
+  <path id="plane" d="M-126-7-12-63Q0-69 12-63L126-7Q140 0 126 7L12 63Q0 69-12 63L-126 7Q-140 0-126-7Z"/>
+  <path id="bevel" d="M-133 0Q-133 4-126 7L-12 63Q0 69 12 63L126 7Q133 4 133 0V12Q133 16 126 19L12 75Q0 81-12 75L-126 19Q-133 16-133 12Z"/>
+  <g id="plate">
+    <use href="#bevel" fill="#0c3d47" stroke="#46b9b0" stroke-width="1"/>
+    <use href="#plane" fill="url(#glass)" stroke="#50c8b8" stroke-width="1.5"/>
+    <use href="#plane" transform="scale(.87)" stroke="#99fff0" stroke-opacity=".5"/>
+    <path d="m-109 21 28 14m-21-18 28 14m-20-17 28 14" stroke="#75ead0" stroke-width="2"/>
+    <path d="m86 34 8-4m5-2 8-4" stroke="#70e9d7" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+</defs>
+<g mask="url(#mask)">
+  <rect width="550" height="300" fill="url(#mesh)" opacity=".8"/>
+  <g stroke="#47d7b9" stroke-width="1.2" opacity=".65">
+    <path d="M0 165 90 120h60l90 45M80 265l90-45h60l30-15M353 109l96-49h71l46-23M327 173l83 44h65l75 38M35 80l88-44h42l85 43"/>
+    <path d="m30 105 60-30h60l114 57M354 166l66-31h60l60-30" stroke-dasharray="4 5"/>
+  </g>
+  <g fill="#8df3da" stroke="#226e6d" stroke-width="2">
+    <circle cx="90" cy="120" r="4"/><circle cx="170" cy="220" r="4"/><circle cx="449" cy="60" r="4"/>
+    <circle cx="475" cy="217" r="4"/><circle cx="420" cy="135" r="4"/><circle cx="123" cy="36" r="4"/>
+  </g>
+</g>
+<g transform="translate(283 106)">
+  <use href="#plane" transform="translate(0 111) scale(1.05)" fill="#031820" opacity=".52"/>
+  <use href="#plate" y="88"/>
+  <use href="#plate" y="44"/>
+  <path d="M-131 5v87M131 5v87M0 66v87" stroke="#85ffee" stroke-width="1" stroke-dasharray="3 4"/>
+  <use href="#bevel" fill="url(#rim)" stroke="#96f7e6"/>
+  <use href="#plane" fill="url(#top)" stroke="#cafff2" stroke-width="1.5"/>
+  <use href="#plane" transform="scale(.87)" stroke="#e1fff7" stroke-opacity=".79"/>
+  <g transform="matrix(1 .5 -1 .5 0 -1)" stroke="#123e45" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M0-33Q13-21 29-20V0Q29 21 0 34Q-29 21-29 0V-20Q-13-21 0-33Z"/>
+    <path d="m-13 0 9 9L14-9"/>
+  </g>
+</g>
+</svg>

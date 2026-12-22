@@ -1,0 +1,1 @@
+Unmodified Apache [parquet-testing alltypes_plain.parquet](https://github.com/apache/parquet-testing/blob/dd09f3582a7aa86ad6cc6d8445972c845b7b9698/data/alltypes_plain.parquet), SHA-256 12a618d20a59ee0967fef45e7ec1ff6d451e724838edc1bbeac780ca15e8fcc4. Apache 2.0. Used only for footer, byte range and integrity tests.

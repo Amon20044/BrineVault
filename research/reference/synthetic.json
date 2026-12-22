@@ -1,0 +1,44 @@
+{
+  "groups": {
+    "text": {
+      "files": 2,
+      "logical": 480000,
+      "unique": 240000,
+      "raw": 240000,
+      "gzip6": 647,
+      "zstd1": 60,
+      "zstd3": 60,
+      "zstd9": 59,
+      "selected": 59,
+      "verified": 1,
+      "duplicates": 1
+    },
+    "archive": {
+      "files": 1,
+      "logical": 100000,
+      "unique": 100000,
+      "raw": 100000,
+      "gzip6": 100053,
+      "zstd1": 100016,
+      "zstd3": 100016,
+      "zstd9": 100016,
+      "selected": 100000,
+      "verified": 1
+    }
+  },
+  "totals": {
+    "files": 3,
+    "logical": 580000,
+    "unique": 340000,
+    "raw": 340000,
+    "gzip6": 100700,
+    "zstd1": 100076,
+    "zstd3": 100076,
+    "zstd9": 100075,
+    "selected": 100059,
+    "verified": 2,
+    "duplicates": 1
+  },
+  "seconds": 0.114,
+  "skips": {}
+}

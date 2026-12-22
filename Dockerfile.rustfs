@@ -1,0 +1,8 @@
+FROM rustfs/rustfs@sha256:2b7ab5b97481d4670de29826b09999ec809ad94e1825cec39642023477742620 AS upstream
+FROM scratch
+LABEL org.opencontainers.image.base.digest="sha256:2b7ab5b97481d4670de29826b09999ec809ad94e1825cec39642023477742620"
+COPY --from=upstream /usr/bin/rustfs /rustfs
+USER 10001:10001
+WORKDIR /data
+ENTRYPOINT ["/rustfs"]
+CMD ["/data"]

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Cite BrineVault and the exact commit used. For measurements, cite the corresponding benchmark report and workload."
+title: "BrineVault"
+type: software
+authors:
+  - name: "BrineVault contributors"
+version: "0.1.0"
+repository-code: "https://github.com/Amon20044/BrineVault"
+url: "https://github.com/Amon20044/BrineVault"
+license: GPL-3.0-or-later
+abstract: "Self-hosted storage with workspace-scoped file deduplication, verified streaming and per-reference search permissions for Node.js and browser applications."
+keywords:
+  - deduplication
+  - file storage
+  - verified streaming
+  - WebAssembly
+  - information retrieval

@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.sqlite binary
+*.wasm binary
+*.png binary
+*.webm binary
+*.mp4 binary
+*.flac binary
+*.mp3 binary
+*.parquet binary

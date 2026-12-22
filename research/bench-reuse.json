@@ -1,0 +1,40 @@
+{
+  "fixture": "One pseudorandom 4 MiB original, same-workspace references, search off",
+  "reports": [
+    {
+      "count": 1,
+      "logical": 4194304,
+      "payload": 4194304,
+      "catalog": 155648,
+      "netSavings": -0.037109375
+    },
+    {
+      "count": 2,
+      "logical": 8388608,
+      "payload": 4194304,
+      "catalog": 155648,
+      "netSavings": 0.4814453125
+    },
+    {
+      "count": 10,
+      "logical": 41943040,
+      "payload": 4194304,
+      "catalog": 155648,
+      "netSavings": 0.8962890625
+    },
+    {
+      "count": 20,
+      "logical": 83886080,
+      "payload": 4194304,
+      "catalog": 163840,
+      "netSavings": 0.948046875
+    },
+    {
+      "count": 100,
+      "logical": 419430400,
+      "payload": 4194304,
+      "catalog": 217088,
+      "netSavings": 0.989482421875
+    }
+  ]
+}

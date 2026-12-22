@@ -1,0 +1,9 @@
+{
+  "name": "brinevault-sdk",
+  "license": "GPL-3.0-or-later",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {".": {"types": "./index.d.mts", "default": "./index.mjs"}},
+  "engines": {"node": ">=24"}
+}

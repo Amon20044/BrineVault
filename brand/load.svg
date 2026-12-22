@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 592" role="img" aria-labelledby="t d">
+<title id="t">BrineVault SDK latency under concurrent load</title>
+<desc id="d">Each line shows the median through the 99th percentile. The circle shows p95. Detailed values are in the adjacent table.</desc>
+<rect x="0" y="0" width="1200" height="592" rx="24" fill="#10243A"/>
+<g font-family="Inter,system-ui,sans-serif">
+<text x="54" y="56" text-anchor="start" font-size="15" font-weight="650" fill="#36D6AE">BRINEVAULT    /    PERFORMANCE LAB</text>
+<text x="54" y="106" text-anchor="start" font-size="36" font-weight="680" fill="#F7F9F6">How concurrency changes latency</text>
+<text x="54" y="143" text-anchor="start" font-size="18" font-weight="450" fill="#ADBFCE">Mixed SDK operations   ·   2 CPU cores   ·   512 MiB limit   ·   2 request workers</text>
+<text x="54" y="205" text-anchor="start" font-size="14" font-weight="650" fill="#ADBFCE">CLIENTS</text>
+<text x="1008" y="205" text-anchor="end" font-size="14" font-weight="650" fill="#ADBFCE">P95</text>
+<text x="1140" y="205" text-anchor="end" font-size="14" font-weight="650" fill="#ADBFCE">OPS / S</text>
+<rect x="185" y="220" width="1" height="274" rx="0" fill="#31465C"/>
+<text x="185" y="205" text-anchor="middle" font-size="14" font-weight="500" fill="#ADBFCE">0 ms</text>
+<rect x="322" y="220" width="1" height="274" rx="0" fill="#31465C"/>
+<text x="322" y="205" text-anchor="middle" font-size="14" font-weight="500" fill="#ADBFCE">200 ms</text>
+<rect x="459" y="220" width="1" height="274" rx="0" fill="#31465C"/>
+<text x="459" y="205" text-anchor="middle" font-size="14" font-weight="500" fill="#ADBFCE">400 ms</text>
+<rect x="596" y="220" width="1" height="274" rx="0" fill="#31465C"/>
+<text x="596" y="205" text-anchor="middle" font-size="14" font-weight="500" fill="#ADBFCE">600 ms</text>
+<rect x="733" y="220" width="1" height="274" rx="0" fill="#31465C"/>
+<text x="733" y="205" text-anchor="middle" font-size="14" font-weight="500" fill="#ADBFCE">800 ms</text>
+<rect x="870" y="220" width="1" height="274" rx="0" fill="#31465C"/>
+<text x="870" y="205" text-anchor="middle" font-size="14" font-weight="500" fill="#ADBFCE">1000 ms</text>
+<text x="54" y="254" text-anchor="start" font-size="20" font-weight="620" fill="#F7F9F6">1</text>
+<text x="93" y="253" text-anchor="start" font-size="14" font-weight="450" fill="#ADBFCE">baseline</text>
+<rect x="188.76476" y="245" width="30.216035000000005" height="6" rx="3" fill="#36D6AE"/>
+<rect x="188.76476" y="240" width="2" height="16" rx="0" fill="#36D6AE"/>
+<rect x="218.980795" y="240" width="2" height="16" rx="0" fill="#36D6AE"/>
+<circle cx="206.49941" cy="248" r="7" stroke="#10243A" stroke-width="2" fill="#36D6AE"/>
+<text x="1008" y="254" text-anchor="end" font-size="18" font-weight="630" fill="#36D6AE">31.4 ms</text>
+<text x="1140" y="254" text-anchor="end" font-size="18" font-weight="520" fill="#F7F9F6">105.8</text>
+<text x="54" y="308" text-anchor="start" font-size="20" font-weight="620" fill="#F7F9F6">8</text>
+<text x="93" y="307" text-anchor="start" font-size="14" font-weight="450" fill="#ADBFCE">normal</text>
+<rect x="217.250485" y="299" width="111.69336000000001" height="6" rx="3" fill="#36D6AE"/>
+<rect x="217.250485" y="294" width="2" height="16" rx="0" fill="#36D6AE"/>
+<rect x="328.943845" y="294" width="2" height="16" rx="0" fill="#36D6AE"/>
+<circle cx="266.496505" cy="302" r="7" stroke="#10243A" stroke-width="2" fill="#36D6AE"/>
+<text x="1008" y="308" text-anchor="end" font-size="18" font-weight="630" fill="#36D6AE">119.0 ms</text>
+<text x="1140" y="308" text-anchor="end" font-size="18" font-weight="520" fill="#F7F9F6">153.2</text>
+<text x="54" y="362" text-anchor="start" font-size="20" font-weight="620" fill="#F7F9F6">24</text>
+<text x="93" y="361" text-anchor="start" font-size="14" font-weight="450" fill="#ADBFCE">peak</text>
+<rect x="236.270195" y="353" width="119.09547000000003" height="6" rx="3" fill="#36D6AE"/>
+<rect x="236.270195" y="348" width="2" height="16" rx="0" fill="#36D6AE"/>
+<rect x="355.36566500000004" y="348" width="2" height="16" rx="0" fill="#36D6AE"/>
+<circle cx="324.950295" cy="356" r="7" stroke="#10243A" stroke-width="2" fill="#36D6AE"/>
+<text x="1008" y="362" text-anchor="end" font-size="18" font-weight="630" fill="#36D6AE">204.3 ms</text>
+<text x="1140" y="362" text-anchor="end" font-size="18" font-weight="520" fill="#F7F9F6">250.3</text>
+<text x="54" y="416" text-anchor="start" font-size="20" font-weight="620" fill="#F7F9F6">64</text>
+<text x="93" y="415" text-anchor="start" font-size="14" font-weight="450" fill="#ADBFCE">stress</text>
+<rect x="324.49203" y="407" width="489.24755000000005" height="6" rx="3" fill="#FFCA7A"/>
+<rect x="324.49203" y="402" width="2" height="16" rx="0" fill="#FFCA7A"/>
+<rect x="813.73958" y="402" width="2" height="16" rx="0" fill="#FFCA7A"/>
+<circle cx="655.02097" cy="410" r="7" stroke="#10243A" stroke-width="2" fill="#FFCA7A"/>
+<text x="1008" y="416" text-anchor="end" font-size="18" font-weight="630" fill="#FFCA7A">686.2 ms</text>
+<text x="1140" y="416" text-anchor="end" font-size="18" font-weight="520" fill="#F7F9F6">217.8</text>
+<text x="54" y="470" text-anchor="start" font-size="20" font-weight="620" fill="#F7F9F6">4</text>
+<text x="93" y="469" text-anchor="start" font-size="14" font-weight="450" fill="#ADBFCE">recovery</text>
+<rect x="200.17823" y="461" width="66.64159499999997" height="6" rx="3" fill="#36D6AE"/>
+<rect x="200.17823" y="456" width="2" height="16" rx="0" fill="#36D6AE"/>
+<rect x="266.819825" y="456" width="2" height="16" rx="0" fill="#36D6AE"/>
+<circle cx="235.411205" cy="464" r="7" stroke="#10243A" stroke-width="2" fill="#36D6AE"/>
+<text x="1008" y="470" text-anchor="end" font-size="18" font-weight="630" fill="#36D6AE">73.6 ms</text>
+<text x="1140" y="470" text-anchor="end" font-size="18" font-weight="520" fill="#F7F9F6">143.4</text>
+<path d="M390.5 220V494" stroke="#FFCA7A" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="54" y="551" text-anchor="start" font-size="17" font-weight="450" fill="#ADBFCE">Line  /  p50 to p99       •       Dot  /  p95       •       Dashed line  /  300 ms normal-load target</text>
+</g></svg>

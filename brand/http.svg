@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="502" viewBox="0 0 1200 502" role="img" aria-labelledby="t d">
+<title id="t">Scheduled HTTP traffic and recovery under load</title>
+<desc id="d">Each bar shows the 95th percentile response time for successful authorized requests. The final column includes rate limits across all attempts in each phase.</desc>
+<rect x="0" y="0" width="1200" height="502" rx="24" fill="#10243A"/>
+<g font-family="Inter,system-ui,sans-serif">
+<text x="52" y="52" text-anchor="start" font-size="16" font-weight="680" fill="#36D6AE">BRINEVAULT   /   HTTP</text>
+<text x="52" y="101" text-anchor="start" font-size="36" font-weight="680" fill="#F7F9F6">Response time during overload and recovery</text>
+<text x="52" y="141" text-anchor="start" font-size="19" font-weight="450" fill="#ADBFCE">Small text requests on a local Docker service with 2 CPUs and a 512 MiB limit</text>
+<text x="52" y="202" text-anchor="start" font-size="15" font-weight="650" fill="#ADBFCE">PHASE</text>
+<text x="287" y="202" text-anchor="end" font-size="15" font-weight="650" fill="#ADBFCE">REQ / S</text>
+<text x="340" y="202" text-anchor="start" font-size="15" font-weight="650" fill="#ADBFCE">P95 FOR SUCCESSFUL REQUESTS</text>
+<text x="1144" y="202" text-anchor="end" font-size="15" font-weight="650" fill="#ADBFCE">HTTP 429</text>
+<text x="52" y="249" text-anchor="start" font-size="21" font-weight="600" fill="#F7F9F6">Normal</text>
+<text x="287" y="249" text-anchor="end" font-size="21" font-weight="550" fill="#F7F9F6">80</text>
+<rect x="340" y="234" width="464" height="16" rx="4" fill="#294359"/>
+<rect x="340" y="234" width="30.201605333333337" height="16" rx="4" fill="#36D6AE"/>
+<text x="957" y="249" text-anchor="end" font-size="21" font-weight="640" fill="#36D6AE">9.76 ms</text>
+<text x="1144" y="249" text-anchor="end" font-size="21" font-weight="640" fill="#36D6AE">0.00%</text>
+<text x="52" y="301" text-anchor="start" font-size="21" font-weight="600" fill="#F7F9F6">Peak</text>
+<text x="287" y="301" text-anchor="end" font-size="21" font-weight="550" fill="#F7F9F6">250</text>
+<rect x="340" y="286" width="464" height="16" rx="4" fill="#294359"/>
+<rect x="340" y="286" width="49.080837333333335" height="16" rx="4" fill="#36D6AE"/>
+<text x="957" y="301" text-anchor="end" font-size="21" font-weight="640" fill="#36D6AE">15.87 ms</text>
+<text x="1144" y="301" text-anchor="end" font-size="21" font-weight="640" fill="#36D6AE">0.00%</text>
+<text x="52" y="353" text-anchor="start" font-size="21" font-weight="600" fill="#F7F9F6">Stress</text>
+<text x="287" y="353" text-anchor="end" font-size="21" font-weight="550" fill="#F7F9F6">900</text>
+<rect x="340" y="338" width="464" height="16" rx="4" fill="#294359"/>
+<rect x="340" y="338" width="452.81141333333335" height="16" rx="4" fill="#FFCA7A"/>
+<text x="957" y="353" text-anchor="end" font-size="21" font-weight="640" fill="#FFCA7A">146.38 ms</text>
+<text x="1144" y="353" text-anchor="end" font-size="21" font-weight="640" fill="#FFCA7A">22.37%</text>
+<text x="52" y="405" text-anchor="start" font-size="21" font-weight="600" fill="#F7F9F6">Recovery</text>
+<text x="287" y="405" text-anchor="end" font-size="21" font-weight="550" fill="#F7F9F6">80</text>
+<rect x="340" y="390" width="464" height="16" rx="4" fill="#294359"/>
+<rect x="340" y="390" width="35.40938666666666" height="16" rx="4" fill="#36D6AE"/>
+<text x="957" y="405" text-anchor="end" font-size="21" font-weight="640" fill="#36D6AE">11.45 ms</text>
+<text x="1144" y="405" text-anchor="end" font-size="21" font-weight="640" fill="#36D6AE">0.00%</text>
+<text x="52" y="465" text-anchor="start" font-size="18" font-weight="450" fill="#ADBFCE">Each bar starts at zero. The HTTP 429 rate includes all attempts, including rejected requests.</text>
+</g></svg>

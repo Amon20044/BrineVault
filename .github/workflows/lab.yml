@@ -1,0 +1,80 @@
+name: BrineVault verification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '20 3 * * *'
+permissions:
+  contents: read
+jobs:
+  verify:
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2025]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Prepare fixed Rust toolchain
+        run: rustup toolchain install 1.100.1 --profile minimal --component clippy,rustfmt --target wasm32-unknown-unknown
+      - run: rustup default 1.100.1
+      - run: cargo fmt --all --check
+      - run: cargo clippy --offline --locked --all-targets -- -D warnings
+      - run: cargo test --offline --locked
+      - run: node scripts/check-release.mjs
+      - name: Portable SDK
+        run: node --test tests/sdk.test.mjs tests/sdk-wasm.test.mjs tests/media.test.mjs
+      - name: Local vault and recovery
+        if: runner.os != 'Windows'
+        run: |
+          cargo build --offline --locked
+          cargo build --release --offline --locked
+          npm test
+          npm run demo
+          npm run test:package
+          node scripts/native-interop.mjs
+          node scripts/native-recovery.mjs
+      - name: Rust-backed service
+        if: runner.os != 'Windows'
+        env:
+          BV_ENGINE: rust
+        run: npm test
+      - name: Verify WASM builds
+        if: runner.os == 'Linux'
+        run: |
+          cargo build --locked --offline --lib --target wasm32-unknown-unknown --release
+          node scripts/native-wasm.mjs
+          cargo test --manifest-path browser-codec/Cargo.toml --locked
+          ./scripts/build-codec.sh
+          cmp browser-codec/target/wasm32-unknown-unknown/release/brinevault_browser_codec.wasm packages/sdk/gzip.wasm
+      - name: Nightly boundary tests and 10 GiB streaming
+        if: runner.os == 'Linux' && github.event_name == 'schedule'
+        env:
+          BV_ENGINE: rust
+        run: |
+          cargo test --locked --offline --release
+          node scripts/scale.mjs --nightly
+          node scripts/search-eval.mjs
+  reference:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: research/reference
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -m venv .venv
+      - run: .venv/bin/python -m pip install --only-binary=:all: --no-deps -r requirements.txt
+      - run: .venv/bin/python -m unittest -v
+      - run: .venv/bin/python lab.py

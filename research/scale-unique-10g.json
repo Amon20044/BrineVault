@@ -1,0 +1,26 @@
+{
+  "fixture": "independent synthetic frames",
+  "cpu": "Apple M5",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v26.15.1",
+  "size": 10737418240,
+  "objects": 10240,
+  "payload": 10737418240,
+  "putMs": 142770.609,
+  "seekMs": [
+    47.14,
+    31.854,
+    28.32
+  ],
+  "readAndCompareMs": 38608.364,
+  "verifyMs": 30488.816,
+  "readTwiceMs": 69213.971,
+  "writeMiBs": 71.723,
+  "verifyMiBs": 335.861,
+  "nodePeakKiB": 225952,
+  "engine": "rust",
+  "seeks": 3,
+  "resumed": true,
+  "verified": true
+}

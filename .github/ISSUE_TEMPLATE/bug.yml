@@ -1,0 +1,18 @@
+name: Reproducible bug
+description: Share a failure using synthetic data only
+body:
+  - type: markdown
+    attributes:
+      value: Report security issues privately. Leave out private paths, identifiers, prompts and tokens.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Minimal reproduction, expected result and actual result
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: Package, platform and runtime versions
+    validations:
+      required: true

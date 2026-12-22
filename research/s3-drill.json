@@ -1,0 +1,37 @@
+{
+  "live": true,
+  "version": "1.1.0",
+  "provider": "RustFS",
+  "transport": "curl-sigv4",
+  "operations": {
+    "get": 49,
+    "put": 22,
+    "precondition": 11,
+    "delete": 11
+  },
+  "media": {
+    "bytes": 2097661,
+    "objects": 3,
+    "exact": true,
+    "deniedAfterRevocation": true
+  },
+  "text": {
+    "bytes": 1950000,
+    "objects": 2,
+    "exact": true,
+    "deniedAfterRevocation": true
+  },
+  "parquet": {
+    "bytes": 1851,
+    "objects": 1,
+    "exact": true,
+    "deniedAfterRevocation": true
+  },
+  "audioFrames": 48000,
+  "audio": {
+    "bytes": 39285,
+    "objects": 1,
+    "exact": true,
+    "deniedAfterRevocation": true
+  }
+}

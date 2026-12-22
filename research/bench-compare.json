@@ -1,0 +1,33 @@
+{
+  "corpus": "synthetic",
+  "fileBytes": 8388608,
+  "repetitions": 11,
+  "results": {
+    "hint": {
+      "equal": null,
+      "reason": "hint_only",
+      "bytesRead": 0,
+      "cacheHint": "likely_equal",
+      "medianMs": 0.437
+    },
+    "size": {
+      "equal": false,
+      "reason": "size",
+      "bytesRead": 0,
+      "medianMs": 0.225
+    },
+    "uncached": {
+      "equal": true,
+      "reason": "verified",
+      "bytesRead": 16777216,
+      "medianMs": 6.447
+    },
+    "verifiedCache": {
+      "equal": true,
+      "reason": "verified",
+      "bytesRead": 16777216,
+      "cacheHint": "likely_equal",
+      "medianMs": 7.027
+    }
+  }
+}

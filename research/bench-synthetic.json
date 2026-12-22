@@ -1,0 +1,282 @@
+{
+  "corpus": "synthetic-v1",
+  "seed": 42,
+  "read": 10,
+  "verified": 9,
+  "automatic": {
+    "payloadBytes": 633353,
+    "frames": 9,
+    "gzipFrames": 4,
+    "encodeVerifyMs": 3.104,
+    "decodeMs": 0.859,
+    "payloadSavings": 0.4070006085857404,
+    "savingsBeforeCatalog": 0.47487216989071324
+  },
+  "logicalBytes": 1206093,
+  "uniqueBytes": 1068050,
+  "selectedPayloadBytes": 608716,
+  "modeledMetadataBytes": 1979,
+  "duplicateSavings": 0.11445468964665251,
+  "payloadSavings": 0.43006788071719493,
+  "modeledNetSavings": 0.49365844922406477,
+  "repetitions": 5,
+  "warmups": 1,
+  "p95Ms": null,
+  "codecs": [
+    {
+      "name": "raw",
+      "payloadBytes": 1068050,
+      "calls": 45,
+      "encodeMs": 0.037,
+      "decodeMs": 0.033
+    },
+    {
+      "name": "gzip6",
+      "payloadBytes": 633481,
+      "calls": 45,
+      "encodeMs": 7.636,
+      "decodeMs": 0.299
+    },
+    {
+      "name": "brotli4",
+      "payloadBytes": 619766,
+      "calls": 45,
+      "encodeMs": 1.486,
+      "decodeMs": 0.415
+    },
+    {
+      "name": "brotli9",
+      "payloadBytes": 608753,
+      "calls": 45,
+      "encodeMs": 4.869,
+      "decodeMs": 0.396
+    },
+    {
+      "name": "zstd1",
+      "payloadBytes": 619436,
+      "calls": 45,
+      "encodeMs": 0.445,
+      "decodeMs": 0.25
+    },
+    {
+      "name": "zstd3",
+      "payloadBytes": 622300,
+      "calls": 45,
+      "encodeMs": 0.56,
+      "decodeMs": 0.239
+    },
+    {
+      "name": "zstd6",
+      "payloadBytes": 620920,
+      "calls": 45,
+      "encodeMs": 1.267,
+      "decodeMs": 0.238
+    },
+    {
+      "name": "zstd9",
+      "payloadBytes": 620059,
+      "calls": 45,
+      "encodeMs": 2.238,
+      "decodeMs": 0.234
+    },
+    {
+      "name": "zstd15",
+      "payloadBytes": 613603,
+      "calls": 45,
+      "encodeMs": 50.116,
+      "decodeMs": 0.325
+    }
+  ],
+  "environment": {
+    "os": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M5",
+    "node": "24.22.2",
+    "zlib": "1.3.2.1-motley-285e94b",
+    "brotli": "1.2.0",
+    "zstd": "1.5.7",
+    "sqlite": "3.53.4"
+  },
+  "revisions": [
+    {
+      "algorithm": "whole",
+      "avg": null,
+      "logicalBytes": 37748703,
+      "payloadBytes": 37748703,
+      "references": 3,
+      "uniqueChunks": 3,
+      "scanMs": 0,
+      "hashMs": 11.126
+    },
+    {
+      "algorithm": "fixed",
+      "avg": 65536,
+      "logicalBytes": 37748703,
+      "payloadBytes": 37552095,
+      "references": 577,
+      "uniqueChunks": 574,
+      "scanMs": 0.011,
+      "hashMs": 11.748
+    },
+    {
+      "algorithm": "gear32-v1",
+      "avg": 65536,
+      "logicalBytes": 37748703,
+      "payloadBytes": 12766286,
+      "references": 501,
+      "uniqueChunks": 169,
+      "scanMs": 109.298,
+      "hashMs": 11.635
+    },
+    {
+      "algorithm": "fixed",
+      "avg": 262144,
+      "logicalBytes": 37748703,
+      "payloadBytes": 37748703,
+      "references": 145,
+      "uniqueChunks": 145,
+      "scanMs": 0.003,
+      "hashMs": 11.313
+    },
+    {
+      "algorithm": "gear32-v1",
+      "avg": 262144,
+      "logicalBytes": 37748703,
+      "payloadBytes": 13132531,
+      "references": 126,
+      "uniqueChunks": 44,
+      "scanMs": 109.116,
+      "hashMs": 11.403
+    },
+    {
+      "algorithm": "fixed",
+      "avg": 1048576,
+      "logicalBytes": 37748703,
+      "payloadBytes": 37748703,
+      "references": 37,
+      "uniqueChunks": 37,
+      "scanMs": 0.001,
+      "hashMs": 11.3
+    },
+    {
+      "algorithm": "gear32-v1",
+      "avg": 1048576,
+      "logicalBytes": 37748703,
+      "payloadBytes": 14701173,
+      "references": 36,
+      "uniqueChunks": 14,
+      "scanMs": 104.391,
+      "hashMs": 11.368
+    },
+    {
+      "algorithm": "fixed",
+      "avg": 4194304,
+      "logicalBytes": 37748703,
+      "payloadBytes": 37748703,
+      "references": 10,
+      "uniqueChunks": 10,
+      "scanMs": 0,
+      "hashMs": 11.238
+    },
+    {
+      "algorithm": "gear32-v1",
+      "avg": 4194304,
+      "logicalBytes": 37748703,
+      "payloadBytes": 23332311,
+      "references": 9,
+      "uniqueChunks": 5,
+      "scanMs": 104.254,
+      "hashMs": 11.265
+    }
+  ],
+  "packs": [
+    {
+      "targetMiB": 0,
+      "writes": 1024,
+      "verifiedRangeReads": 1024,
+      "readBytes": 16780283,
+      "logicalBytes": 16780283,
+      "wastedBytesAfterFirstDelete": 0,
+      "compactionRewriteBytes": 0
+    },
+    {
+      "targetMiB": 4,
+      "writes": 5,
+      "verifiedRangeReads": 1024,
+      "readBytes": 16780283,
+      "logicalBytes": 16780283,
+      "wastedBytesAfterFirstDelete": 16384,
+      "compactionRewriteBytes": 4162295
+    },
+    {
+      "targetMiB": 16,
+      "writes": 2,
+      "verifiedRangeReads": 1024,
+      "readBytes": 16780283,
+      "logicalBytes": 16780283,
+      "wastedBytesAfterFirstDelete": 16384,
+      "compactionRewriteBytes": 16747514
+    },
+    {
+      "targetMiB": 64,
+      "writes": 1,
+      "verifiedRangeReads": 1024,
+      "readBytes": 16780283,
+      "logicalBytes": 16780283,
+      "wastedBytesAfterFirstDelete": 16384,
+      "compactionRewriteBytes": 16763899
+    }
+  ],
+  "deltas": [
+    {
+      "baseBytes": 30000,
+      "logicalBytes": 30000,
+      "patchBytes": 247,
+      "selected": "dependent"
+    },
+    {
+      "baseBytes": 30000,
+      "logicalBytes": 30000,
+      "patchBytes": 30010,
+      "selected": "raw"
+    }
+  ],
+  "dictionary": {
+    "status": "measured",
+    "python": "3.14.7",
+    "zstd": "1.5.7",
+    "trainRows": 1200,
+    "testRows": 600,
+    "logicalBytes": 94922,
+    "trainMs": 6.641,
+    "plainBytes": 79145,
+    "trainedBytes": 33123,
+    "dictionaryBytes": 4096,
+    "amortizedBytes": 37219,
+    "roundTripMs": {
+      "plain": 2.468,
+      "trained": 6.778
+    }
+  },
+  "index": {
+    "documents": 2000,
+    "allocatedBytes": 344064,
+    "rebuildMs": 3.681,
+    "firstQueryMs": 0.41,
+    "repeatQueryMs": 0.401
+  },
+  "localVault": {
+    "logicalBytes": 1206093,
+    "payloadBytes": 633353,
+    "objectCount": 9,
+    "catalogBytes": 155648,
+    "netSavings": 0.34582076174888665,
+    "uploadMs": 85.4,
+    "initialReadMs": 3.951,
+    "repeatReadMs": 3.361,
+    "firstFrameMs": 0.499,
+    "readCpuMs": 4.064,
+    "initialMiBPerSecond": 291.121
+  },
+  "elapsedMs": 5613.723
+}

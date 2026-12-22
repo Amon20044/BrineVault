@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#10243a">
+  <title>BrineVault · Files</title>
+  <link rel="icon" href="/brand/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5m-1-8h12m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></symbol>
+    <symbol id="i-files" viewBox="0 0 24 24"><path d="M5 20a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5Zm-2-9h18"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm8 0v6h6M8 13h8m-8 4h5"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8.5" ry="3"/><path d="M3.5 5v14a8.5 3 0 0 0 17 0V5m-17 7a8.5 3 0 0 0 17 0"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 8a8.5 8.5 0 1 0 .5 7M20 3v6h-6"/></symbol>
+  </svg>
+  <header>
+    <div class="page bar">
+      <img src="/brand/wordmark.svg" alt="BrineVault" width="164" height="34">
+      <span id="workspace" hidden></span>
+      <div class="spacer"></div>
+      <span id="destination" hidden></span>
+      <button id="logout" class="quiet" hidden><svg><use href="#i-out"/></svg>Sign out</button>
+    </div>
+  </header>
+  <main class="page">
+    <p id="busy" role="status">Opening your vault…</p>
+    <section id="connect" hidden>
+      <div class="illustrated">
+        <img src="/brand/vault.svg" alt="" width="550" height="300">
+        <h1>Keep every byte.<br><span>Choose what AI can find.</span></h1>
+      </div>
+      <form id="auth">
+        <svg class="large"><use href="#i-lock"/></svg>
+        <h2>Open your vault</h2>
+        <p>Use the access token for your workspace. It stays in this tab until you sign out or reload.</p>
+        <label for="token">Access token</label>
+        <input type="password" required autocomplete="off" id="token" spellcheck="false">
+        <button class="primary" type="submit">Connect to vault<svg><use href="#i-right"/></svg></button>
+        <p id="auth-error" class="error" role="alert"></p>
+      </form>
+    </section>
+    <section id="vault" hidden>
+      <div class="hero">
+        <img src="/brand/vault.svg" alt="" width="550" height="300">
+        <h1><svg><use href="#i-db"/></svg>Stored payload</h1>
+        <div class="amount"><span id="physical">0 B</span><span id="savings"></span></div>
+        <dl class="metrics">
+          <div><dt>Original size</dt><dd id="logical">0 B</dd></div>
+          <div><dt>Duplicates avoided</dt><dd id="duplicates">0 B</dd></div>
+          <div><dt>Search data</dt><dd id="indexes">0 B</dd></div>
+        </dl>
+        <p id="scope"></p>
+      </div>
+      <div class="titlebar">
+        <h2>Files <span id="count"></span></h2>
+        <div class="spacer"></div>
+        <button id="refresh" class="square" aria-label="Refresh files" title="Refresh files"><svg><use href="#i-refresh"/></svg></button>
+        <button class="primary" id="new"><svg><use href="#i-upload"/></svg>Upload file</button>
+      </div>
+      <form id="search" role="search">
+        <svg><use href="#i-search"/></svg>
+        <input id="query" type="search" placeholder="Search indexed files" aria-label="Search indexed files" maxlength="256" required>
+        <select id="kind" aria-label="Search mode">
+          <option value="lexical">Inside files</option>
+          <option value="metadata">By name</option>
+          <option value="semantic">AI search</option>
+          <option value="hybrid">Hybrid</option>
+        </select>
+        <button type="submit">Search</button>
+      </form>
+      <div id="notice" role="status"></div>
+      <div id="results" hidden>
+        <p><span id="hits"></span> <button id="clear" class="quiet">Show all files</button></p>
+        <div id="matches"></div>
+      </div>
+      <div id="catalog">
+        <div id="empty" class="drop" hidden>
+          <svg class="large"><use href="#i-files"/></svg>
+          <h3>Your vault is empty</h3>
+          <p>Drop a file here or <button id="browse" class="link">choose a file</button> to get started.</p>
+          <button id="sample" class="secondary">Try a sample file</button>
+        </div>
+        <div id="rows"></div>
+        <button id="more" class="secondary" hidden>Load more</button>
+      </div>
+      <p class="footnote"><svg><use href="#i-lock"/></svg>Search is off for new uploads unless you enable it.</p>
+    </section>
+  </main>
+  <dialog id="sheet" aria-labelledby="sheet-title">
+    <div class="sheet-head">
+      <h2 id="sheet-title">Upload file</h2>
+      <button class="square quiet" id="close" aria-label="Close"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <form id="manage">
+      <input type="file" id="file" hidden>
+      <button type="button" class="drop" id="choose"><svg class="large"><use href="#i-upload"/></svg><strong id="filename">Choose a file or drop it here</strong><span id="filesize">One file at a time</span></button>
+      <section id="detail" hidden>
+        <h3 id="detail-name"></h3>
+        <dl id="properties"></dl>
+        <div class="actions">
+          <button type="button" class="primary" id="restore"><svg><use href="#i-download"/></svg>Restore</button>
+          <button type="button" class="secondary" id="verify">Verify</button>
+          <button type="button" id="retry" class="secondary">Retry index</button>
+        </div>
+      </section>
+      <div id="target"></div>
+      <div id="compression"><label for="codec">Compression</label><select id="codec"><option value="auto">Automatic</option><option value="identity">Original bytes</option><option value="gzip">Prefer gzip</option></select></div>
+      <fieldset>
+        <legend>Search permissions</legend>
+        <label class="option"><input id="by-name" type="checkbox"><span>Search by name<small>Include the file name in workspace search.</small></span></label>
+        <label class="option"><input id="inside" type="checkbox"><span>Search inside file<small>Index supported text and the file name.</small></span></label>
+        <label class="option"><input id="ai" type="checkbox"><span>Include in AI search<small id="ai-hint">Requires an available embedding model.</small></span></label>
+        <label class="option"><input id="external" type="checkbox" disabled><span>Allow external AI processing<small>Unavailable. No external AI requests are sent.</small></span></label>
+      </fieldset>
+      <p id="consent"></p>
+      <p id="estimate"></p>
+      <div id="operation" role="status"></div>
+      <progress id="progress" aria-label="Transfer progress" hidden></progress>
+      <button type="button" id="cancel" class="secondary" hidden>Cancel transfer</button>
+      <button type="submit" class="primary" id="save">Upload file</button>
+      <div id="danger" class="actions">
+        <button type="button" id="revoke" class="quiet">Revoke all search</button>
+        <button type="button" id="remove" class="quiet">Delete file</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

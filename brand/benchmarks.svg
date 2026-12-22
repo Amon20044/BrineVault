@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1344" viewBox="0 0 1000 672" role="img" aria-labelledby="title desc">
+  <title id="title">BrineVault saved 34.58% on disk in the synthetic-v1 benchmark</title>
+  <desc id="desc">Ten references contained 1,206,093 original bytes and 1,068,050 unique bytes. Stored frames used 633,353 bytes and the closed SQLite catalog used 155,648 bytes. The total was 789,001 bytes, a reduction of 417,092 bytes. Search was off. All bars share the same zero baseline.</desc>
+  <defs>
+    <pattern id="catalog" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <rect width="9" height="9" fill="#b2eedd"/>
+      <path d="M0 0V9" stroke="#387f77" stroke-width="3"/>
+    </pattern>
+    <clipPath id="stored"><rect x="56" y="478" width="580.911" height="33" rx="6"/></clipPath>
+  </defs>
+  <rect width="1000" height="672" rx="26" fill="#10243a"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" fill="#f7f9f6">
+    <g transform="translate(54 35) scale(.66)">
+      <path fill="#f7f9f6" d="M3 35l25 12 25-12v8L28 55 3 43z"/>
+      <path fill="#76bfb5" d="M3 23l25 12 25-12v8L28 43 3 31z"/>
+      <path fill="#36d6ae" d="M3 14 28 2l25 12v5L28 31 3 19z"/>
+    </g>
+    <text x="104" y="61" font-size="24" font-weight="700" letter-spacing="-.6">BrineVault</text>
+    <path d="M243 42v25" stroke="#527084"/>
+    <text x="265" y="61" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="19" fill="#b8d0dc">synthetic-v1</text>
+    <text x="944" y="61" text-anchor="end" font-size="19" fill="#cbdbe5">10 references  ·  Search off</text>
+    <text x="52" y="163" font-size="84" font-weight="700" letter-spacing="-4.2" fill="#36d6ae">34.58%</text>
+    <text x="348" y="159" font-size="47" font-weight="600" letter-spacing="-1.7">less space on disk</text>
+    <text x="56" y="209" font-size="25" fill="#d2e1ea">1,206,093 → 789,001 bytes</text>
+    <text x="944" y="209" text-anchor="end" font-size="22" fill="#a4f3df">417,092 bytes saved</text>
+    <path d="M56 236h888" stroke="#385169" stroke-width="1.5"/>
+    <g font-size="22" font-weight="600">
+      <text x="56" y="282">Original bytes <tspan fill="#b3c7d6" font-weight="400">· L</tspan></text>
+      <text x="56" y="373">Unique originals <tspan fill="#b3c7d6" font-weight="400">· U</tspan></text>
+      <text x="56" y="464">On disk <tspan fill="#b3c7d6" font-weight="400">· P + M</tspan></text>
+      <g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="22" text-anchor="end">
+        <text x="944" y="282">1,206,093 B</text>
+        <text x="944" y="373">1,068,050 B</text>
+        <text x="944" y="464" fill="#a4f3df">789,001 B</text>
+      </g>
+    </g>
+    <!-- Every length is 888 × bytes / 1,206,093. The final bar stacks P and M. -->
+    <rect x="56" y="296" width="888" height="33" rx="6" fill="#d0dce6"/>
+    <rect x="56" y="387" width="888" height="33" rx="6" fill="#203c54"/>
+    <rect x="56" y="387" width="786.364" height="33" rx="6" fill="#86a9c0"/>
+    <rect x="56" y="478" width="888" height="33" rx="6" fill="#203c54"/>
+    <g clip-path="url(#stored)">
+      <rect x="56" y="478" width="466.314" height="33" fill="#36d6ae"/>
+      <rect x="522.314" y="478" width="114.598" height="33" fill="url(#catalog)"/>
+    </g>
+    <path d="M56 550h888" stroke="#385169" stroke-width="1.5"/>
+    <g font-size="20">
+      <rect x="56" y="579" width="20" height="20" rx="3" fill="#36d6ae"/>
+      <text x="89" y="596" fill="#cbdbe5">P · Stored frames</text>
+      <rect x="510" y="579" width="20" height="20" rx="3" fill="url(#catalog)"/>
+      <text x="543" y="596" fill="#cbdbe5">M · Closed SQLite catalog</text>
+    </g>
+    <g font-size="29" font-weight="600" letter-spacing="-.6">
+      <text x="89" y="634">633,353 bytes</text>
+      <text x="543" y="634">155,648 bytes</text>
+    </g>
+  </g>
+</svg>

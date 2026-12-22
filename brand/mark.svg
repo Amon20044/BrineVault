@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" role="img" aria-labelledby="mark">
+<title id="mark">BrineVault layers</title>
+<path fill="#10243A" d="M3 35l25 12 25-12v8L28 55 3 43z"/>
+<path fill="#147F72" d="M3 23l25 12 25-12v8L28 43 3 31z"/>
+<path fill="#36D6AE" d="M3 14 28 2l25 12v5L28 31 3 19z"/>
+<path fill="#A2F5DF" d="M3 14 28 2l25 12-25 12z"/>
+<path fill="#158575" d="M28 26 53 14v5L28 31z"/>
+</svg>

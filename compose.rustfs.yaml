@@ -1,0 +1,29 @@
+# Invoked by scripts/bench-rustfs.mjs with a unique project name and temporary credentials.
+services:
+  rustfs:
+    # Source only, stripped via Dockerfile.rustfs.
+    # rustfs/rustfs@sha256:2b7ab5b97481d4670de29826b09999ec809ad94e1825cec39642023477742620
+    image: brinevault-rustfs:1.1.0
+    pull_policy: never
+    user: "10001:10001"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: "no"
+    ports:
+      - target: 9000
+        host_ip: 127.0.0.1
+        protocol: tcp
+    environment:
+      RUSTFS_ACCESS_KEY: "${BV_TEMP_ACCESS:?benchmark runner required}"
+      RUSTFS_SECRET_KEY: "${BV_TEMP_SECRET:?benchmark runner required}"
+      RUSTFS_VOLUMES: /data
+      RUSTFS_ADDRESS: ":9000"
+      RUSTFS_CONSOLE_ENABLE: "false"
+      RUSTFS_OBS_LOGGER_LEVEL: error
+    tmpfs:
+      - /data:uid=10001,gid=10001,mode=0700,size=128m
+      - /tmp:uid=10001,gid=10001,mode=0700,size=32m
+      - /logs:uid=10001,gid=10001,mode=0700,size=32m
+    read_only: true
+    logging:
+      driver: "none"

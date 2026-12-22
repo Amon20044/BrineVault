@@ -1,0 +1,127 @@
+{
+  "live": true,
+  "version": "1.1.0",
+  "image": "brinevault-rustfs:1.1.0",
+  "digest": "sha256:2b7ab5b97481d4670de29826b09999ec809ad94e1825cec39642023477742620",
+  "corpus": "synthetic-rustfs-v1",
+  "warmups": 1,
+  "repetitions": 5,
+  "requestsIncludingWarmupAndBucket": {
+    "PUT": 61,
+    "GET": 90,
+    "DELETE": 61
+  },
+  "medianMs": {
+    "uploadMs": 212.817,
+    "restoreMs": 111.985,
+    "rangeMs": 24.877,
+    "firstVerifiedFrameMs": 17.018
+  },
+  "measured": [
+    {
+      "scopes": 2,
+      "logicalBytes": 4028000,
+      "uniqueBytes": 3512000,
+      "payloadBytes": 1434602,
+      "manifestBytes": 2443,
+      "storedBytes": 1437045,
+      "restored": 5,
+      "ranges": 3,
+      "savings": 0.6432360973187686,
+      "downloadBytes": 2499498,
+      "requests": {
+        "PUT": 10,
+        "GET": 15,
+        "DELETE": 10
+      },
+      "uploadMs": 676.224,
+      "restoreMs": 132.977,
+      "firstVerifiedFrameMs": 17.018,
+      "rangeMs": 26.074
+    },
+    {
+      "scopes": 2,
+      "logicalBytes": 4028000,
+      "uniqueBytes": 3512000,
+      "payloadBytes": 1434602,
+      "manifestBytes": 2443,
+      "storedBytes": 1437045,
+      "restored": 5,
+      "ranges": 3,
+      "savings": 0.6432360973187686,
+      "downloadBytes": 2499498,
+      "requests": {
+        "PUT": 10,
+        "GET": 15,
+        "DELETE": 10
+      },
+      "uploadMs": 106.772,
+      "restoreMs": 111.985,
+      "firstVerifiedFrameMs": 15.188,
+      "rangeMs": 25.103
+    },
+    {
+      "scopes": 2,
+      "logicalBytes": 4028000,
+      "uniqueBytes": 3512000,
+      "payloadBytes": 1434602,
+      "manifestBytes": 2443,
+      "storedBytes": 1437045,
+      "restored": 5,
+      "ranges": 3,
+      "savings": 0.6432360973187686,
+      "downloadBytes": 2499498,
+      "requests": {
+        "PUT": 10,
+        "GET": 15,
+        "DELETE": 10
+      },
+      "uploadMs": 212.817,
+      "restoreMs": 180.663,
+      "firstVerifiedFrameMs": 30.672,
+      "rangeMs": 24.877
+    },
+    {
+      "scopes": 2,
+      "logicalBytes": 4028000,
+      "uniqueBytes": 3512000,
+      "payloadBytes": 1434602,
+      "manifestBytes": 2443,
+      "storedBytes": 1437045,
+      "restored": 5,
+      "ranges": 3,
+      "savings": 0.6432360973187686,
+      "downloadBytes": 2499498,
+      "requests": {
+        "PUT": 10,
+        "GET": 15,
+        "DELETE": 10
+      },
+      "uploadMs": 1185.337,
+      "restoreMs": 107.687,
+      "firstVerifiedFrameMs": 18.506,
+      "rangeMs": 22.431
+    },
+    {
+      "scopes": 2,
+      "logicalBytes": 4028000,
+      "uniqueBytes": 3512000,
+      "payloadBytes": 1434602,
+      "manifestBytes": 2443,
+      "storedBytes": 1437045,
+      "restored": 5,
+      "ranges": 3,
+      "savings": 0.6432360973187686,
+      "downloadBytes": 2499498,
+      "requests": {
+        "PUT": 10,
+        "GET": 15,
+        "DELETE": 10
+      },
+      "uploadMs": 80.538,
+      "restoreMs": 92.64,
+      "firstVerifiedFrameMs": 13.015,
+      "rangeMs": 20.206
+    }
+  ]
+}

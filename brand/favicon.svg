@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>BrineVault</title>
+<rect width="64" height="64" rx="14" fill="#10243A"/>
+<path fill="#36D6AE" d="m9 35 23 11 23-11v8L32 54 9 43zm0-12 23 11 23-11v8L32 42 9 31z"/>
+<path fill="#A2F5DF" d="M9 19 32 8l23 11-23 11z"/>
+</svg>

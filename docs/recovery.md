@@ -1,0 +1,11 @@
+# Recovery runbook
+
+1. Stop new writes if corruption is suspected. Preserve the affected directory read-only. Record the application version and failing operation without names, credentials, query text or stable content hashes in logs.
+2. Run `./bv doctor --vault ./vault --json`. It checks SQLite integrity, foreign keys, all manifests and full decoded digests. A failing check exits nonzero. Do not run collection on the only copy of a damaged vault.
+3. For regular backups use `./bv backup --vault ./vault --out ./snapshot-001`. Use a fresh path outside the vault on trusted storage. The backup takes writer exclusion, verifies content, copies the catalog with VACUUM INTO and copies the referenced objects. Protect the receipt separately. Plan for the lock duration and disk cost.
+4. Restore a copy of the complete snapshot into a new private directory. Verify its catalog digest against the trusted backup receipt before opening it, then run `./bv doctor --vault ./restored`. Restore known references with `./bv get ID --vault ./restored --out ./new-file`. Check authorization, expiry, search state and deletions recorded since the snapshot before allowing traffic.
+5. For single-reference recovery use `./bv export ID --vault ./vault --out ./export-001`. Preserve its manifest digest separately. Recover via the [native reader](native.md) or [object-store bridge](replica.md). An export cannot reconstruct membership, policy or search state. Never restore by guessing an object key.
+
+Run `./bv gc --vault ./vault --dry-run` before a deliberate collection. Deletion hides the reference immediately. Collection removes unreachable versions, expired references and orphan objects. Unexpired staging leases last up to an hour. An interrupted unlink can leave a discoverable orphan for the next run. There is no built-in undelete or grace period after collection. Protect independent backups according to your retention policy.
+
+The [fault tests](../tests/lifecycle.test.mjs) interrupt publication at four points and reopen twice. [Native recovery](../scripts/native-recovery.mjs) checks seven exports independently after the source vault is gone. A filesystem or region-wide disaster remains an operator exercise.

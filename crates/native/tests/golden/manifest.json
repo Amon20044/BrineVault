@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "size": 10,
+  "sha256": "936a185caaa266bb9cbe981e9e05cb78cd732b0b3280eb944412bb6f8f8f07af",
+  "parts": [
+    {
+      "index": 0,
+      "offset": 0,
+      "length": 5,
+      "stored": 25,
+      "checksum": "8f00197768244e7fc925e2f92742e8aa0e3bf356323061813acc45748d4e98ec",
+      "sha256": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+      "codec": "gzip",
+      "key": "00000000000000000000000000000000"
+    },
+    {
+      "index": 1,
+      "offset": 5,
+      "length": 5,
+      "stored": 5,
+      "checksum": "486ea46224d1bb4fb680f34f7c9ad96a8f24ec88be73ea8e5a6c65260e9cb8a7",
+      "sha256": "486ea46224d1bb4fb680f34f7c9ad96a8f24ec88be73ea8e5a6c65260e9cb8a7",
+      "codec": "identity",
+      "key": "11111111111111111111111111111111"
+    }
+  ]
+}

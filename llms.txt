@@ -1,0 +1,29 @@
+# BrineVault
+
+> An open-source Node.js library and self-hosted service for workspace-scoped file deduplication, verified streaming and per-reference search permissions. Browser clients can restore data in a Web Worker with a bundled Rust WebAssembly decoder.
+
+Version 0.1.0 is a pilot candidate licensed under GPL-3.0-or-later. Build the npm package from source. The live catalog requires a persistent local host. Amazon S3 and Cloudflare R2 are snapshot and recovery targets. Indexing and model context start off. The vault does not encrypt data at rest.
+
+## Getting started
+
+- [Quickstart and package installation](https://github.com/Amon20044/BrineVault/blob/main/README.md)
+- [Who should use BrineVault](https://github.com/Amon20044/BrineVault/blob/main/docs/use-cases.md)
+- [Frequently asked questions](https://github.com/Amon20044/BrineVault/blob/main/docs/faq.md)
+- [Documentation index](https://github.com/Amon20044/BrineVault/blob/main/docs/README.md)
+
+## Interfaces and security
+
+- [Node.js and browser clients](https://github.com/Amon20044/BrineVault/blob/main/docs/sdk.md)
+- [HTTP API](https://github.com/Amon20044/BrineVault/blob/main/docs/api.md)
+- [CORAL and Cloud-MCPFS](https://github.com/Amon20044/BrineVault/blob/main/docs/coral.md)
+- [Search permissions, retention and quality](https://github.com/Amon20044/BrineVault/blob/main/docs/policy.md)
+- [Threat model](https://github.com/Amon20044/BrineVault/blob/main/SECURITY.md)
+- [Storage and verification format](https://github.com/Amon20044/BrineVault/blob/main/docs/format.md)
+
+## Evidence and limits
+
+- [Storage benchmarks](https://github.com/Amon20044/BrineVault/blob/main/docs/benchmarks.md): The 98.95% figure requires 100 references to one 4 MiB original. The mixed synthetic workload saved 34.58%. These are byte measurements.
+- [Load tests](https://github.com/Amon20044/BrineVault/blob/main/docs/load.md): Includes failed attempts, overload, recovery, machine limits and synthetic workloads.
+- [Platform coverage](https://github.com/Amon20044/BrineVault/blob/main/SUPPORT.md)
+- [Acceptance cases](https://github.com/Amon20044/BrineVault/blob/main/acceptance.csv)
+- [Citation metadata](https://github.com/Amon20044/BrineVault/blob/main/CITATION.cff)

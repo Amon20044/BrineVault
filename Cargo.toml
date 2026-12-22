@@ -1,0 +1,7 @@
+[workspace]
+members = ["crates/native"]
+resolver = "3"
+
+[profile.release]
+lto = "thin"
+strip = "debuginfo"

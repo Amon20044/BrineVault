@@ -1,0 +1,27 @@
+BrineVault 0.1.0
+Copyright 2026 BrineVault contributors
+
+Original BrineVault code, documentation and artwork are available under
+the GNU General Public License, version 3 or any later version. See LICENSE.
+No warranty is provided.
+
+The bundled gzip.wasm is built from browser-codec and uses flate2 1.1.11
+under its MIT option and zlib-rs 0.6.10 under Zlib. Their notices are in
+packages/sdk/THIRD_PARTY_NOTICES.txt. Build source, versions and checksums
+are in browser-codec. Retain the source and dependency notices when distributing.
+
+models/glove50.sqlite contains a transformed subset of Stanford GloVe 6B,
+Jeffrey Pennington, Richard Socher and Christopher D. Manning, 2014.
+The source vectors are dedicated under ODC Public Domain Dedication and
+License 1.0. https://github.com/stanfordnlp/GloVe
+https://opendatacommons.org/licenses/pddl/1-0/
+The subset is normalized and quantized. See models/glove50.json and scripts/build-model.py.
+
+The supplied starter lab retains its Apache-2.0 terms in research/reference/LICENSE.
+The Apache Parquet test fixture retains its own license in fixtures/parquet/LICENSE.txt.
+These research and test materials are separate from the published runtime.
+
+Applications can supply Mediabunny 1.66.8 (MPL-2.0). The optional FFmpeg 9.1
+container uses the GPLv3-or-later configuration described in Dockerfile.ffmpeg.
+Neither executable nor Mediabunny is part of the npm tarball. Operating system
+libraries, Docker bases, Node and optional provider SDKs retain their own terms.

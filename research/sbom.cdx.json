@@ -1,0 +1,131 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "library",
+      "name": "brinevault",
+      "version": "0.1.0",
+      "purl": "pkg:npm/brinevault@0.1.0",
+      "bom-ref": "brinevault",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "flate2",
+      "version": "1.1.11",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "626d4928326b646e70f65ed36fc7cf9f206bdb68a0019ee7c6b4709da4e084c4"
+        }
+      ],
+      "bom-ref": "flate2",
+      "purl": "pkg:cargo/flate2@1.1.11"
+    },
+    {
+      "type": "library",
+      "name": "zlib-rs",
+      "version": "0.6.10",
+      "licenses": [
+        {
+          "license": {
+            "id": "Zlib"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7e4ed0bf7436019eef56a2c8f4a7a7b420b63852ef94040b93a82877682feb14"
+        }
+      ],
+      "bom-ref": "zlib-rs",
+      "purl": "pkg:cargo/zlib-rs@0.6.10"
+    },
+    {
+      "type": "library",
+      "name": "gzip.wasm",
+      "version": "0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b727e0b7b547b6bb9897344c3fac47ae400a54fa87970ac084db471587455e77"
+        }
+      ],
+      "bom-ref": "gzip.wasm"
+    },
+    {
+      "type": "data",
+      "name": "glove50.sqlite",
+      "version": "6B-50d-25000",
+      "licenses": [
+        {
+          "license": {
+            "id": "PDDL-1.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9fc7cdb69aa128b40064914f6d256a3d6fc04290474d3a6003bfa2743ddb0a59"
+        }
+      ],
+      "bom-ref": "glove50.sqlite"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "brinevault",
+      "dependsOn": [
+        "gzip.wasm",
+        "glove50.sqlite"
+      ]
+    },
+    {
+      "ref": "gzip.wasm",
+      "dependsOn": [
+        "flate2",
+        "zlib-rs"
+      ]
+    },
+    {
+      "ref": "flate2",
+      "dependsOn": [
+        "zlib-rs"
+      ]
+    },
+    {
+      "ref": "zlib-rs",
+      "dependsOn": []
+    },
+    {
+      "ref": "glove50.sqlite",
+      "dependsOn": []
+    }
+  ]
+}

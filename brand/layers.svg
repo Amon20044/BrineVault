@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1760" viewBox="0 0 1000 880" role="img" aria-labelledby="title desc">
+  <title id="title">BrineVault reference architecture for CORAL</title>
+  <desc id="desc">CORAL, browser clients and agents using revocable Cloud-MCPFS pointers reach the same Node.js API. The API checks membership, version and policy against SQLite. Rust byte workers handle verified storage and ranges. An independent, opt-in search path indexes approved text only. Local objects can have optional R2 and S3 replicas. A pointer alone grants no access.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M2 2 10 6 2 10" stroke="#217868" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="878" rx="26" fill="#f7f9f6" stroke="#d6e2de" stroke-width="2"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" fill="#10243a">
+    <g transform="translate(48 40) scale(.78)">
+      <path fill="#10243a" d="M3 35l25 12 25-12v8L28 55 3 43z"/>
+      <path fill="#147f72" d="M3 23l25 12 25-12v8L28 43 3 31z"/>
+      <path fill="#36d6ae" d="M3 14 28 2l25 12v5L28 31 3 19z"/>
+    </g>
+    <text x="109" y="75" font-size="37" letter-spacing="-1.3" font-weight="700">BrineVault</text>
+    <text x="950" y="72" text-anchor="end" font-size="21" fill="#466072">Reference architecture</text>
+    <path d="M50 109h900" stroke="#cadbd5" stroke-width="2"/>
+    <g fill="none" stroke="#217868" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)">
+      <path d="M192 253v44"/>
+      <path d="M500 253v44"/>
+      <path d="M808 253v44"/>
+      <path d="M500 442v24H266a6 6 0 0 0-6 6v24"/>
+      <path d="M500 442v24h234a6 6 0 0 1 6 6v24"/>
+      <path d="M260 606v43"/>
+      <path d="M740 606v43"/>
+    </g>
+    <g fill="#fff" stroke="#bed3ce" stroke-width="2">
+      <rect x="50" y="145" width="284" height="108" rx="14"/>
+      <rect x="358" y="145" width="284" height="108" rx="14"/>
+      <rect x="666" y="145" width="284" height="108" rx="14"/>
+    </g>
+    <g text-anchor="middle">
+      <g font-weight="650" font-size="26" letter-spacing="-.65">
+        <text x="192" y="191">CORAL</text>
+        <text x="500" y="191">Browser SDK</text>
+        <text x="808" y="191">Cloud-MCPFS</text>
+      </g>
+      <g fill="#425d6a" font-size="20">
+        <text x="192" y="223">Workspace requests</text>
+        <text x="500" y="223">WASM in a worker</text>
+        <text x="808" y="223">Revocable pointers</text>
+      </g>
+      <rect x="50" y="304" width="900" height="138" rx="16" fill="#10243a"/>
+      <text x="500" y="350" font-weight="700" letter-spacing="-.7" font-size="30" fill="#f7f9f6">Node.js API</text>
+      <text x="500" y="387" font-size="22" fill="#dcebf3">SQLite checks membership, version and policy on each request.</text>
+      <text x="500" y="418" font-size="20" fill="#7ee8cb">A pointer alone grants no access.</text>
+      <circle cx="500" cy="466" r="5" fill="#217868"/>
+      <g fill="#e1f6ef" stroke="#87c9b9" stroke-width="2">
+        <rect x="50" y="503" width="420" height="103" rx="14"/>
+        <rect x="530" y="503" width="420" height="103" rx="14"/>
+      </g>
+      <g font-size="26" font-weight="650" letter-spacing="-.55">
+        <text x="260" y="546">Rust byte workers</text>
+        <text x="740" y="546">Opt-in search worker</text>
+      </g>
+      <g font-size="20" fill="#205949">
+        <text x="260" y="578">Verify frames and read ranges</text>
+        <text x="740" y="578">Extract only approved text</text>
+      </g>
+      <g fill="white" stroke="#bed3ce" stroke-width="2">
+        <rect x="50" y="656" width="420" height="108" rx="14"/>
+        <rect x="530" y="656" width="420" height="108" rx="14"/>
+      </g>
+      <g font-size="26" font-weight="650" letter-spacing="-.55">
+        <text x="260" y="700">Local storage</text>
+        <text x="740" y="700">Search indexes</text>
+      </g>
+      <g fill="#425d6a" font-size="20">
+        <text x="260" y="733">Immutable frames and manifests</text>
+        <text x="740" y="733">SQLite FTS5 and optional vectors</text>
+      </g>
+    </g>
+    <path d="M260 764v20q0 10 10 10h28" stroke="#217868" fill="none" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+    <circle cx="308" cy="794" r="4.5" fill="#217868"/>
+    <text x="325" y="802" font-weight="600" font-size="21" fill="#136454">Optional R2 or S3 replicas</text>
+    <text x="50" y="845" font-size="19" fill="#425d6a">Storage and restore remain available when search is off.</text>
+  </g>
+</svg>

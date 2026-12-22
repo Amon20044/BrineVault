@@ -1,0 +1,46 @@
+{
+  "cpu": "Apple M5",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v26.15.1",
+  "fixture": "8 MiB UTF-8 and 8 MiB pseudorandom per iteration",
+  "warmup": 1,
+  "repetitions": 5,
+  "profiles": {
+    "node": {
+      "medians": {
+        "media": {
+          "writeMs": 56.927,
+          "readMs": 11.986,
+          "firstMs": 1.588
+        },
+        "text": {
+          "writeMs": 59.9,
+          "readMs": 7.68,
+          "firstMs": 1.012
+        }
+      },
+      "nodePeakKiB": 174464,
+      "helperFinalKiB": []
+    },
+    "rust": {
+      "medians": {
+        "media": {
+          "writeMs": 48.482,
+          "readMs": 12.145,
+          "firstMs": 1.616
+        },
+        "text": {
+          "writeMs": 55.172,
+          "readMs": 9.291,
+          "firstMs": 1.3
+        }
+      },
+      "nodePeakKiB": 168576,
+      "helperFinalKiB": [
+        4496,
+        3952
+      ]
+    }
+  }
+}

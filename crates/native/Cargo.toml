@@ -1,0 +1,20 @@
+[package]
+name = "brinevault"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "GPL-3.0-or-later"
+description = "Bounded, verified offline reads of BrineVault v1 exports"
+publish = false
+default-run = "bv"
+
+[[bin]]
+name = "bv"
+path = "src/main.rs"
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[[bin]]
+name = "bv-engine"
+path = "src/bin/engine.rs"

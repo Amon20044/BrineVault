@@ -1,0 +1,589 @@
+{
+  "profile": "sdk-mixed-v1",
+  "node": "v26.15.1",
+  "host": "Apple M5",
+  "arch": "arm64",
+  "cpus": 2,
+  "limitMiB": 512,
+  "workers": 2,
+  "engine": "rust",
+  "phaseSeconds": 15,
+  "mix": [
+    "range",
+    "restore",
+    "status",
+    "range",
+    "lexical",
+    "duplicate",
+    "verify",
+    "range",
+    "hybrid",
+    "unique",
+    "status",
+    "range",
+    "restore",
+    "lexical",
+    "duplicate",
+    "range",
+    "status",
+    "restore",
+    "unauthorized",
+    "range"
+  ],
+  "warmup": {
+    "label": "warmup",
+    "clients": 2,
+    "seconds": 3.006,
+    "opsPerSecond": 133.41,
+    "logicalBytes": 9391232,
+    "logicalMiBs": 2.98,
+    "latencyMs": {
+      "n": 401,
+      "p50": 5.241,
+      "p95": 71.27,
+      "p99": 100.657,
+      "max": 148.062
+    },
+    "failed": 0,
+    "errors": {},
+    "errorRate": 0,
+    "cpuCores": 0.548,
+    "throttleMs": 0,
+    "anonymousMiB": 121,
+    "cacheMiB": 8,
+    "peakMiB": 138,
+    "oomKills": 0,
+    "driverEventLoopP99Ms": 11.354,
+    "byOperation": {
+      "restore": {
+        "n": 60,
+        "p50": 3.936,
+        "p95": 7.578,
+        "p99": 17.556,
+        "max": 17.556
+      },
+      "status": {
+        "n": 60,
+        "p50": 0.906,
+        "p95": 1.816,
+        "p99": 2.451,
+        "max": 2.451
+      },
+      "range": {
+        "n": 121,
+        "p50": 9.804,
+        "p95": 19.263,
+        "p99": 23.869,
+        "max": 27.237
+      },
+      "lexical": {
+        "n": 40,
+        "p50": 1.915,
+        "p95": 4.384,
+        "p99": 9.849,
+        "max": 9.849
+      },
+      "verify": {
+        "n": 20,
+        "p50": 1.737,
+        "p95": 4.379,
+        "p99": 14.04,
+        "max": 14.04
+      },
+      "hybrid": {
+        "n": 20,
+        "p50": 2.256,
+        "p95": 5.326,
+        "p99": 6.597,
+        "max": 6.597
+      },
+      "duplicate": {
+        "n": 40,
+        "p50": 59.96,
+        "p95": 89.418,
+        "p99": 106.733,
+        "max": 106.733
+      },
+      "unique": {
+        "n": 20,
+        "p50": 71.039,
+        "p95": 108.879,
+        "p99": 148.062,
+        "max": 148.062
+      },
+      "unauthorized": {
+        "n": 20,
+        "p50": 0.538,
+        "p95": 1.549,
+        "p99": 2.076,
+        "max": 2.076
+      }
+    }
+  },
+  "phases": [
+    {
+      "label": "baseline",
+      "clients": 1,
+      "seconds": 15.018,
+      "opsPerSecond": 105.805,
+      "logicalBytes": 37289392,
+      "logicalMiBs": 2.368,
+      "latencyMs": {
+        "n": 1589,
+        "p50": 5.496,
+        "p95": 31.386,
+        "p99": 49.607,
+        "max": 78.941
+      },
+      "failed": 0,
+      "errors": {},
+      "errorRate": 0,
+      "cpuCores": 0.442,
+      "throttleMs": 0,
+      "anonymousMiB": 121,
+      "cacheMiB": 14,
+      "peakMiB": 170,
+      "oomKills": 0,
+      "driverEventLoopP99Ms": 11.379,
+      "byOperation": {
+        "restore": {
+          "n": 238,
+          "p50": 4.809,
+          "p95": 8.925,
+          "p99": 10.513,
+          "max": 17.015
+        },
+        "status": {
+          "n": 238,
+          "p50": 1.036,
+          "p95": 1.742,
+          "p99": 2.105,
+          "max": 4.517
+        },
+        "range": {
+          "n": 476,
+          "p50": 10.973,
+          "p95": 21.89,
+          "p99": 31.582,
+          "max": 38.501
+        },
+        "lexical": {
+          "n": 159,
+          "p50": 2.029,
+          "p95": 3.365,
+          "p99": 3.869,
+          "max": 4.604
+        },
+        "duplicate": {
+          "n": 159,
+          "p50": 23.482,
+          "p95": 35.038,
+          "p99": 40.65,
+          "max": 45.949
+        },
+        "verify": {
+          "n": 80,
+          "p50": 1.909,
+          "p95": 3.359,
+          "p99": 4.527,
+          "max": 4.527
+        },
+        "hybrid": {
+          "n": 80,
+          "p50": 2.527,
+          "p95": 4.048,
+          "p99": 5.263,
+          "max": 5.263
+        },
+        "unique": {
+          "n": 80,
+          "p50": 40.73,
+          "p95": 58.368,
+          "p99": 78.941,
+          "max": 78.941
+        },
+        "unauthorized": {
+          "n": 79,
+          "p50": 0.609,
+          "p95": 1.606,
+          "p99": 4.741,
+          "max": 4.741
+        }
+      }
+    },
+    {
+      "label": "normal",
+      "clients": 8,
+      "seconds": 15.04,
+      "opsPerSecond": 153.193,
+      "logicalBytes": 54030672,
+      "logicalMiBs": 3.426,
+      "latencyMs": {
+        "n": 2304,
+        "p50": 47.081,
+        "p95": 118.973,
+        "p99": 210.137,
+        "max": 394.153
+      },
+      "failed": 0,
+      "errors": {},
+      "errorRate": 0,
+      "cpuCores": 1.35,
+      "throttleMs": 254.771,
+      "anonymousMiB": 122,
+      "cacheMiB": 22,
+      "peakMiB": 191,
+      "oomKills": 0,
+      "driverEventLoopP99Ms": 13.001,
+      "byOperation": {
+        "status": {
+          "n": 346,
+          "p50": 17.539,
+          "p95": 56.285,
+          "p99": 79.593,
+          "max": 239.283
+        },
+        "unauthorized": {
+          "n": 115,
+          "p50": 1.805,
+          "p95": 15.46,
+          "p99": 19.004,
+          "max": 21.855
+        },
+        "lexical": {
+          "n": 231,
+          "p50": 15.575,
+          "p95": 36.984,
+          "p99": 77.959,
+          "max": 160.219
+        },
+        "restore": {
+          "n": 346,
+          "p50": 63.374,
+          "p95": 117.751,
+          "p99": 187.327,
+          "max": 270.716
+        },
+        "range": {
+          "n": 691,
+          "p50": 76.931,
+          "p95": 160.145,
+          "p99": 272.565,
+          "max": 394.153
+        },
+        "duplicate": {
+          "n": 230,
+          "p50": 52.91,
+          "p95": 96.56,
+          "p99": 136.756,
+          "max": 242.876
+        },
+        "verify": {
+          "n": 115,
+          "p50": 14.54,
+          "p95": 30.55,
+          "p99": 42.775,
+          "max": 71.937
+        },
+        "hybrid": {
+          "n": 115,
+          "p50": 14.185,
+          "p95": 41.836,
+          "p99": 49.476,
+          "max": 73.807
+        },
+        "unique": {
+          "n": 115,
+          "p50": 63.999,
+          "p95": 114.352,
+          "p99": 195.836,
+          "max": 249.628
+        }
+      }
+    },
+    {
+      "label": "peak",
+      "clients": 24,
+      "seconds": 15.103,
+      "opsPerSecond": 250.344,
+      "logicalBytes": 88739728,
+      "logicalMiBs": 5.603,
+      "latencyMs": {
+        "n": 3781,
+        "p50": 74.847,
+        "p95": 204.307,
+        "p99": 248.709,
+        "max": 309.845
+      },
+      "failed": 0,
+      "errors": {},
+      "errorRate": 0,
+      "cpuCores": 1.546,
+      "throttleMs": 223.75,
+      "anonymousMiB": 191,
+      "cacheMiB": 36,
+      "peakMiB": 237,
+      "oomKills": 0,
+      "driverEventLoopP99Ms": 11.657,
+      "byOperation": {
+        "unauthorized": {
+          "n": 189,
+          "p50": 3.129,
+          "p95": 11.542,
+          "p99": 17.226,
+          "max": 19.43
+        },
+        "status": {
+          "n": 567,
+          "p50": 38.977,
+          "p95": 65.553,
+          "p99": 80.395,
+          "max": 91.705
+        },
+        "lexical": {
+          "n": 378,
+          "p50": 39.438,
+          "p95": 64.717,
+          "p99": 82.35,
+          "max": 98.41
+        },
+        "verify": {
+          "n": 189,
+          "p50": 40.519,
+          "p95": 66.6,
+          "p99": 86.304,
+          "max": 98.962
+        },
+        "hybrid": {
+          "n": 189,
+          "p50": 37.466,
+          "p95": 57.244,
+          "p99": 75.53,
+          "max": 77.558
+        },
+        "duplicate": {
+          "n": 379,
+          "p50": 62.984,
+          "p95": 97.152,
+          "p99": 136.464,
+          "max": 193.86
+        },
+        "unique": {
+          "n": 189,
+          "p50": 63.595,
+          "p95": 101.303,
+          "p99": 116.777,
+          "max": 121.561
+        },
+        "range": {
+          "n": 1134,
+          "p50": 147.272,
+          "p95": 238.491,
+          "p99": 271.721,
+          "max": 309.845
+        },
+        "restore": {
+          "n": 567,
+          "p50": 161.497,
+          "p95": 213.941,
+          "p99": 244.429,
+          "max": 252.321
+        }
+      }
+    },
+    {
+      "label": "stress",
+      "clients": 64,
+      "seconds": 15.4,
+      "opsPerSecond": 217.798,
+      "logicalBytes": 78599344,
+      "logicalMiBs": 4.868,
+      "latencyMs": {
+        "n": 3354,
+        "p50": 203.638,
+        "p95": 686.162,
+        "p99": 917.868,
+        "max": 1247.697
+      },
+      "failed": 0,
+      "errors": {},
+      "errorRate": 0,
+      "cpuCores": 1.601,
+      "throttleMs": 618.733,
+      "anonymousMiB": 207,
+      "cacheMiB": 48,
+      "peakMiB": 266,
+      "oomKills": 0,
+      "driverEventLoopP99Ms": 12.28,
+      "byOperation": {
+        "unauthorized": {
+          "n": 168,
+          "p50": 5.079,
+          "p95": 18.339,
+          "p99": 26.737,
+          "max": 46.261
+        },
+        "status": {
+          "n": 503,
+          "p50": 115.238,
+          "p95": 256.402,
+          "p99": 336.463,
+          "max": 457.913
+        },
+        "hybrid": {
+          "n": 168,
+          "p50": 115.902,
+          "p95": 266.003,
+          "p99": 320.405,
+          "max": 364.36
+        },
+        "lexical": {
+          "n": 335,
+          "p50": 115.428,
+          "p95": 253.388,
+          "p99": 324.703,
+          "max": 420.244
+        },
+        "verify": {
+          "n": 168,
+          "p50": 114.135,
+          "p95": 260.239,
+          "p99": 347.186,
+          "max": 415.937
+        },
+        "duplicate": {
+          "n": 335,
+          "p50": 132.304,
+          "p95": 291.181,
+          "p99": 415.394,
+          "max": 512.638
+        },
+        "unique": {
+          "n": 167,
+          "p50": 135.957,
+          "p95": 311.218,
+          "p99": 371.639,
+          "max": 526.678
+        },
+        "range": {
+          "n": 1007,
+          "p50": 433.341,
+          "p95": 779.495,
+          "p99": 1036.681,
+          "max": 1247.697
+        },
+        "restore": {
+          "n": 503,
+          "p50": 486.635,
+          "p95": 874.035,
+          "p99": 1065.06,
+          "max": 1089.829
+        }
+      }
+    },
+    {
+      "label": "recovery",
+      "clients": 4,
+      "seconds": 15.032,
+      "opsPerSecond": 143.423,
+      "logicalBytes": 50590224,
+      "logicalMiBs": 3.209,
+      "latencyMs": {
+        "n": 2156,
+        "p50": 22.158,
+        "p95": 73.593,
+        "p99": 119.445,
+        "max": 297.938
+      },
+      "failed": 0,
+      "errors": {},
+      "errorRate": 0,
+      "cpuCores": 1.183,
+      "throttleMs": 130.176,
+      "anonymousMiB": 156,
+      "cacheMiB": 56,
+      "peakMiB": 268,
+      "oomKills": 0,
+      "driverEventLoopP99Ms": 14.696,
+      "byOperation": {
+        "status": {
+          "n": 324,
+          "p50": 5.499,
+          "p95": 31.187,
+          "p99": 51.658,
+          "max": 116.693
+        },
+        "lexical": {
+          "n": 216,
+          "p50": 7.532,
+          "p95": 21.486,
+          "p99": 31.506,
+          "max": 54.106
+        },
+        "unique": {
+          "n": 108,
+          "p50": 44.342,
+          "p95": 102.311,
+          "p99": 173.015,
+          "max": 187.56
+        },
+        "restore": {
+          "n": 324,
+          "p50": 24.01,
+          "p95": 61.941,
+          "p99": 122.827,
+          "max": 215.151
+        },
+        "duplicate": {
+          "n": 215,
+          "p50": 30.699,
+          "p95": 77.893,
+          "p99": 104.875,
+          "max": 163.529
+        },
+        "range": {
+          "n": 647,
+          "p50": 37.153,
+          "p95": 97.298,
+          "p99": 146.9,
+          "max": 297.938
+        },
+        "unauthorized": {
+          "n": 108,
+          "p50": 1.414,
+          "p95": 5.969,
+          "p99": 9.177,
+          "max": 10.884
+        },
+        "verify": {
+          "n": 107,
+          "p50": 10.462,
+          "p95": 28.638,
+          "p99": 36.599,
+          "max": 49.942
+        },
+        "hybrid": {
+          "n": 107,
+          "p50": 10.03,
+          "p95": 28.064,
+          "p99": 45.668,
+          "max": 50.649
+        }
+      }
+    }
+  ],
+  "recoveryMs": 627.017,
+  "integrity": {
+    "ok": true,
+    "verified": 682,
+    "objects": 684,
+    "failed": 0
+  },
+  "gates": {
+    "baselineNormalRecoveryP95Ms": 300,
+    "errorRateBelow": 0.01,
+    "wrongResults": 0,
+    "oomKills": 0,
+    "pass": true
+  }
+}
