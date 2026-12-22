@@ -10,7 +10,7 @@ const text=(a,b,value,size,fill,weight=450,anchor='start')=>
   '<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'" font-size="'+size+'" font-weight="'+weight+'" fill="'+fill+'">'+value+'</text>'
 const box=(a,b,w,h,fill,r=0)=>'<rect x="'+a+'" y="'+b+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'"/>'
 const navy='#10243A',mint='#36D6AE',dim='#ADBFCE',white='#F7F9F6',amber='#FFCA7A'
-const svg=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 592" role="img" aria-labelledby="t d">',
+const svg=['<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="592" viewBox="0 0 1200 592" role="img" aria-labelledby="t d">',
   '<title id="t">BrineVault SDK latency under concurrent load</title>',
   '<desc id="d">Each line shows the median through the 99th percentile. The circle shows p95. Detailed values are in the adjacent table.</desc>',
   box(0,0,1200,592,navy,24),'<g font-family="Inter,system-ui,sans-serif">',

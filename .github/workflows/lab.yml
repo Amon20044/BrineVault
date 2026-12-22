@@ -30,6 +30,10 @@ jobs:
       - run: cargo clippy --offline --locked --all-targets -- -D warnings
       - run: cargo test --offline --locked
       - run: node scripts/check-release.mjs
+      - name: Check reproducible benchmark charts
+        run: |
+          npm run charts
+          git diff --exit-code -- brand
       - name: Portable SDK
         run: node --test tests/sdk.test.mjs tests/sdk-wasm.test.mjs tests/media.test.mjs
       - name: Local vault and recovery
@@ -75,6 +79,8 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -m venv .venv
-      - run: .venv/bin/python -m pip install --only-binary=:all: --no-deps -r requirements.txt
+      - name: Install the pinned reference dependency
+        run: |
+          .venv/bin/python -m pip install --only-binary=:all: --no-deps -r requirements.txt
       - run: .venv/bin/python -m unittest -v
       - run: .venv/bin/python lab.py
